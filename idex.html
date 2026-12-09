@@ -1,0 +1,3742 @@
+<!DOCTYPE html>
+<html lang="ru" style="--tg-viewport-height: 100vh; --tg-viewport-stable-height: 100vh;"><head><script data-bard-client-injected="true">(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6ImU1MzJlZTE3NDhmMzVlYzA5NDhjNzI4ODgzMWYwYjZmZTU3OThhZWIiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIwODExNjYzNzQ5MDgwOTQ2MTMyNCIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjXzU4NWQ4ZDI5ZGY3MjRlYjhfZW5jYWVsX2JyYW5kX2NoZWZfZW1waXJlLmh0bWwtNTMzIn0sImV4cCI6MTc5Njg0ODY0MywiaWF0IjoxNzk2ODQ1MDQzLCJhbGciOiJSUzI1NiJ9.L1Swq6P2uQ7Fne9mlW79XncDIiKxvASDUhMJk3TaZuRle-u8Aga_ymvQJxlBShHaphidQC0aSa7VsXce3OM-5lig57fDs3dNVK0oiPuZJW2TeeLQe1L2D03pI2i3k5T2Wl92GKDwV4I696EFA0Y81V1UIwroZgZT3cyxL5UiDx4lcqXWyFc5BZXZtjlD-6xVNpZ4kyxI5ZwWsw9G0gz4jX2-1pNNpwYaJCdkYvMwUyRfuxfLG1QXnxKAecbSM3yEscp8jiGlbOCFv__KJWk0fs84B4rFzU54XEmIuuHpK2bgqTFhjLRYDGUZnLh09rCkNo6aDzWYkUx4xyk49n3K4A","c_585d8d29df724eb8_encael_brand_chef_empire.html-533")</script><script data-bard-client-injected="true">
+  document.addEventListener('input', (event) => {
+    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
+      const clonedDoc = document.cloneNode(true);
+      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
+      injectedScripts.forEach(el => el.remove());
+      window.parent.postMessage({
+        type: 'inlineEdit',
+        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
+      }, '*');
+    }
+  });
+</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const SCROLL_KEYS = new Set([
+    'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+    ' ', 'Spacebar', 'PageUp', 'PageDown', 'Home', 'End',
+  ]);
+  const HORIZONTAL_KEYS = new Set(['ArrowLeft', 'ArrowRight']);
+
+  function isTextEntryTarget(target) {
+    if (!target) return false;
+    const tagName = target.tagName;
+    return tagName === 'INPUT' || tagName === 'TEXTAREA' ||
+        tagName === 'SELECT' || target.isContentEditable === true;
+  }
+
+  // An element absorbs the key only if it both overflows on the axis being
+  // scrolled and is configured to scroll on that axis. The cheap dimension
+  // test runs first because getComputedStyle forces a style recalc, and this
+  // runs on every keypress. Each axis is read from its own longhand: the
+  // 'overflow' shorthand serializes as two values when the axes differ, which
+  // is the common 'overflow-x: hidden; overflow-y: auto' pane.
+  function canScroll(node, horizontal) {
+    const overflows = horizontal ? node.scrollWidth > node.clientWidth
+                                 : node.scrollHeight > node.clientHeight;
+    if (!overflows) return false;
+    const style = window.getComputedStyle(node);
+    const overflow = horizontal ? style.overflowX : style.overflowY;
+    return overflow === 'auto' || overflow === 'scroll';
+  }
+
+  // Walks up from the event target so nested scrollers keep their behavior.
+  // <body> is included because pages that pin the root height make it the
+  // scroll container.
+  function hasScrollableAncestor(target, horizontal) {
+    let node = target;
+    while (node && node !== document.documentElement) {
+      if (canScroll(node, horizontal)) return true;
+      node = node.parentElement;
+    }
+    return false;
+  }
+
+  function rootCanScroll(horizontal) {
+    const scroller = document.scrollingElement || document.documentElement;
+    if (!scroller) return false;
+    // Tolerate a pixel of rounding so subpixel layouts do not look scrollable.
+    return horizontal ? scroller.scrollWidth > window.innerWidth + 1
+                      : scroller.scrollHeight > window.innerHeight + 1;
+  }
+
+  window.addEventListener('keydown', function(event) {
+    if (!SCROLL_KEYS.has(event.key)) return;
+    if (event.defaultPrevented) return;
+    // Alt and Meta turn arrows into browser history navigation, and Ctrl is
+    // reserved for shortcuts, so none of them are scroll intent.
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+
+    const target = event.target;
+    if (isTextEntryTarget(target)) return;
+
+    // Anything that can still absorb the scroll gets to keep it.
+    const horizontal = HORIZONTAL_KEYS.has(event.key);
+    if (rootCanScroll(horizontal)) return;
+    if (hasScrollableAncestor(target, horizontal)) return;
+
+    event.preventDefault();
+  }, {capture: true, passive: false});
+})();</script><script data-bard-client-injected="true">(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script data-bard-client-injected="true">
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
+16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script data-bard-client-injected="true">((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3-flash-preview","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
+  const OVERLAY_SELECTOR =
+    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
+
+  function isVisibleOverlay(element) {
+    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
+      return false;
+    }
+    if (window.getComputedStyle(element).visibility === 'hidden') {
+      return false;
+    }
+    for (let cur = element; cur; cur = cur.parentElement) {
+      if (window.getComputedStyle(cur).display === 'none') {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function hasOpenOverlay() {
+    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
+    for (let i = 0; i < candidates.length; i++) {
+      if (isVisibleOverlay(candidates[i])) {
+        return true;
+      }
+    }
+    try {
+      if (document.querySelector('[popover]:popover-open')) {
+        return true;
+      }
+    } catch (e) {
+      // Ignore engines that do not support :popover-open.
+    }
+    return false;
+  }
+
+  function isNonEmptySearchInput(target) {
+    return (
+      Boolean(target) &&
+      target.tagName === 'INPUT' &&
+      typeof target.type === 'string' &&
+      target.type.toLowerCase() === 'search' &&
+      typeof target.value === 'string' &&
+      target.value.length > 0
+    );
+  }
+
+  function shouldIgnoreEscape(event) {
+    return (
+      event.key !== 'Escape' ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.isComposing ||
+      event.repeat ||
+      event.keyCode === 229 ||
+      isNonEmptySearchInput(event.target)
+    );
+  }
+
+  let shouldIgnoreCaptureState = false;
+
+  window.addEventListener(
+    'keydown',
+    function(event) {
+      if (event.key === 'Escape') {
+        shouldIgnoreCaptureState =
+          hasOpenOverlay() || isNonEmptySearchInput(event.target);
+      }
+    },
+    {capture: true},
+  );
+
+  window.addEventListener('keydown', function(event) {
+    if (
+      shouldIgnoreEscape(event) ||
+      event.defaultPrevented ||
+      shouldIgnoreCaptureState
+    ) {
+      return;
+    }
+    const wasBlockedOnCapture = shouldIgnoreCaptureState;
+    queueMicrotask(function() {
+      if (event.defaultPrevented || wasBlockedOnCapture) {
+        return;
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({'type': 'escapeKey'}, '*');
+      }
+    });
+  });
+})();</script><script data-bard-client-injected="true">(function() {
+  function normalizeSlug(str) {
+    try {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^p{L}p{N}s_-]/gu, '')
+        .replace(/s+/g, '-');
+    } catch (e) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9s_-]/g, '')
+        .replace(/s+/g, '-');
+    }
+  }
+
+  function findTargetElement(hash) {
+    if (!hash || hash === '#') {
+      return null;
+    }
+    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
+    let decodedId = rawId;
+    try {
+      decodedId = decodeURIComponent(rawId);
+    } catch (e) {
+      // Ignore URI malformed errors.
+    }
+
+    // 1. Direct ID match (raw and decoded).
+    let target = document.getElementById(rawId) || document.getElementById(decodedId);
+    if (target) {
+      return target;
+    }
+
+    // 2. Name attribute match (<a name="...">).
+    try {
+      if (typeof CSS !== 'undefined' && CSS.escape) {
+        target =
+          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
+          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
+      } else {
+        const namedElements = document.getElementsByName(rawId);
+        if (namedElements && namedElements.length > 0) {
+          return namedElements[0];
+        }
+      }
+    } catch (e) {
+      // Ignore querySelector syntax errors.
+    }
+    if (target) {
+      return target;
+    }
+
+    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
+    const targetSlug = normalizeSlug(decodedId);
+    if (targetSlug) {
+      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+        if (normalizeSlug(heading.textContent || '') === targetSlug) {
+          return heading;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  document.addEventListener('click', function(event) {
+    const target = event.target;
+    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
+    if (!anchor) {
+      return;
+    }
+
+    const href = anchor.getAttribute('href');
+    if (
+      !href ||
+      href.trim().toLowerCase().startsWith('javascript:') ||
+      anchor.hasAttribute('download')
+    ) {
+      return;
+    }
+
+    // Check if the link is an in-page hash / anchor link.
+    if (href.startsWith('#')) {
+      event.preventDefault();
+      const targetElement = findTargetElement(href);
+      if (targetElement) {
+        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+      return;
+    }
+
+    // Check if the URL has the same origin/pathname but with a hash.
+    try {
+      const url = new URL(anchor.href, window.location.href);
+      if (
+        url.hash &&
+        url.origin === window.location.origin &&
+        url.pathname === window.location.pathname
+      ) {
+        event.preventDefault();
+        const targetElement = findTargetElement(url.hash);
+        if (targetElement) {
+          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+        return;
+      }
+    } catch (e) {
+      // Fall through if URL parsing fails.
+    }
+
+    // For all external or full navigation links, prevent iframe-level navigation
+    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
+    // safely in a new tab/window.
+    if (anchor.target !== '_blank') {
+      event.preventDefault();
+      window.open(anchor.href, '_blank', 'noopener,noreferrer');
+    }
+  }, {capture: true});
+})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#14100E">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ENCAEL Chef">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>ENCAEL: Империя Бренд-шефа</title>
+  <!-- Telegram Mini App SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script><style></style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-espresso: #14100E;
+      --bg-slate: #211B18;
+      --bg-card: #2A221E;
+      --accent-copper: #D97706;
+      --accent-gold: #F59E0B;
+      --text-cream: #FDF8F0;
+      --text-muted: #B8A99A;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding-top: var(--safe-top);
+      padding-bottom: calc(var(--safe-bottom) + 68px);
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+      background-color: var(--bg-espresso);
+      color: var(--text-cream);
+      font-family: 'Manrope', sans-serif;
+      overflow-x: hidden;
+      overscroll-behavior-y: contain;
+    }
+
+    @media (min-width: 1024px) {
+      body {
+        padding-bottom: var(--safe-bottom);
+      }
+    }
+
+    .font-serif-brand {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #181311;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4A3B32;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D97706;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 15px rgba(217, 119, 6, 0.25); }
+      50% { box-shadow: 0 0 28px rgba(245, 158, 11, 0.55); }
+    }
+
+    .animate-glow {
+      animation: pulseGlow 2.6s infinite ease-in-out;
+    }
+
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(42, 34, 30, 0.94), rgba(26, 20, 18, 0.97));
+      border: 1px solid rgba(245, 158, 11, 0.18);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-copper {
+      background: linear-gradient(135deg, #D97706, #B45309);
+      color: #FFFBEB;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      transition: all 0.16s ease;
+    }
+    .btn-copper:hover:not(:disabled) {
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.35);
+    }
+    .btn-copper:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    .btn-copper:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-dark {
+      background: #2C2420;
+      color: #F5EFE6;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.16s ease;
+    }
+    .btn-dark:hover:not(:disabled) {
+      background: #3A302B;
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+    .btn-dark:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .touch-btn {
+      min-height: 42px;
+    }
+
+    canvas#simCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      cursor: pointer;
+      touch-action: none;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.-bottom-1\.5{bottom:-0.375rem}.-bottom-3{bottom:-0.75rem}.-right-1\.5{right:-0.375rem}.bottom-0{bottom:0px}.bottom-16{bottom:4rem}.bottom-2\.5{bottom:0.625rem}.left-0{left:0px}.left-1\/2{left:50%}.left-2\.5{left:0.625rem}.right-0{right:0px}.right-1\.5{right:0.375rem}.right-2\.5{right:0.625rem}.right-4{right:1rem}.top-0{top:0px}.top-1{top:0.25rem}.z-30{z-index:30}.z-50{z-index:50}.col-span-2{grid-column:span 2 / span 2}.mx-auto{margin-left:auto;margin-right:auto}.my-auto{margin-top:auto;margin-bottom:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mt-1{margin-top:0.25rem}.mt-2\.5{margin-top:0.625rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-24{height:6rem}.h-44{height:11rem}.h-\[300px\]{height:300px}.h-full{height:100%}.min-h-\[44px\]{min-height:44px}.min-h-\[560px\]{min-height:560px}.min-h-screen{min-height:100vh}.w-11{width:2.75rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-24{width:6rem}.w-40{width:10rem}.w-full{width:100%}.max-w-3xl{max-width:48rem}.max-w-\[1520px\]{max-width:1520px}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes bounce{0%, 100%{transform:translateY(-25%);animation-timing-function:cubic-bezier(0.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,0.2,1)}}.animate-bounce{animation:bounce 1s infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-6{grid-template-columns:repeat(6, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:0.125rem}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-6{gap:1.5rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-x-2{border-left-width:2px;border-right-width:2px}.border-t{border-top-width:1px}.border-\[\#14100E\]{--tw-border-opacity:1;border-color:rgb(20 16 14 / var(--tw-border-opacity, 1))}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.border-amber-500\/20{border-color:rgb(245 158 11 / 0.2)}.border-amber-500\/30{border-color:rgb(245 158 11 / 0.3)}.border-amber-500\/40{border-color:rgb(245 158 11 / 0.4)}.border-amber-500\/50{border-color:rgb(245 158 11 / 0.5)}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183 / var(--tw-border-opacity, 1))}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-white\/5{border-color:rgb(255 255 255 / 0.05)}.bg-\[\#110D0B\]\/95{background-color:rgb(17 13 11 / 0.95)}.bg-\[\#120E0C\]{--tw-bg-opacity:1;background-color:rgb(18 14 12 / var(--tw-bg-opacity, 1))}.bg-\[\#14100E\]{--tw-bg-opacity:1;background-color:rgb(20 16 14 / var(--tw-bg-opacity, 1))}.bg-\[\#14100E\]\/85{background-color:rgb(20 16 14 / 0.85)}.bg-\[\#16110F\]{--tw-bg-opacity:1;background-color:rgb(22 17 15 / var(--tw-bg-opacity, 1))}.bg-\[\#161210\]{--tw-bg-opacity:1;background-color:rgb(22 18 16 / var(--tw-bg-opacity, 1))}.bg-\[\#171210\]{--tw-bg-opacity:1;background-color:rgb(23 18 16 / var(--tw-bg-opacity, 1))}.bg-\[\#181311\]{--tw-bg-opacity:1;background-color:rgb(24 19 17 / var(--tw-bg-opacity, 1))}.bg-\[\#1B1512\]{--tw-bg-opacity:1;background-color:rgb(27 21 18 / var(--tw-bg-opacity, 1))}.bg-\[\#231B17\]{--tw-bg-opacity:1;background-color:rgb(35 27 23 / var(--tw-bg-opacity, 1))}.bg-\[\#2B221D\]{--tw-bg-opacity:1;background-color:rgb(43 34 29 / var(--tw-bg-opacity, 1))}.bg-\[\#2D2420\]{--tw-bg-opacity:1;background-color:rgb(45 36 32 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-500\/10{background-color:rgb(245 158 11 / 0.1)}.bg-amber-500\/20{background-color:rgb(245 158 11 / 0.2)}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.bg-amber-600\/30{background-color:rgb(217 119 6 / 0.3)}.bg-black\/80{background-color:rgb(0 0 0 / 0.8)}.bg-black\/85{background-color:rgb(0 0 0 / 0.85)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/5{background-color:rgb(255 255 255 / 0.05)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-\[\#2E241E\]{--tw-gradient-from:#2E241E var(--tw-gradient-from-position);--tw-gradient-to:rgb(46 36 30 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-amber-500{--tw-gradient-from:#f59e0b var(--tw-gradient-from-position);--tw-gradient-to:rgb(245 158 11 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-amber-500\/40{--tw-gradient-from:rgb(245 158 11 / 0.4) var(--tw-gradient-from-position);--tw-gradient-to:rgb(245 158 11 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-emerald-400\/70{--tw-gradient-to:rgb(52 211 153 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(52 211 153 / 0.7) var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#171210\]{--tw-gradient-to:#171210 var(--tw-gradient-to-position)}.to-amber-500\/40{--tw-gradient-to:rgb(245 158 11 / 0.4) var(--tw-gradient-to-position)}.to-yellow-300{--tw-gradient-to:#fde047 var(--tw-gradient-to-position)}.to-yellow-400{--tw-gradient-to:#facc15 var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.pb-\[calc\(6px\+var\(--safe-bottom\)\)\]{padding-bottom:calc(6px + var(--safe-bottom))}.pr-1{padding-right:0.25rem}.pt-1\.5{padding-top:0.375rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-\[\#9E8F82\]{--tw-text-opacity:1;color:rgb(158 143 130 / var(--tw-text-opacity, 1))}.text-\[\#B8A99A\]{--tw-text-opacity:1;color:rgb(184 169 154 / var(--tw-text-opacity, 1))}.text-\[\#C9BBAE\]{--tw-text-opacity:1;color:rgb(201 187 174 / var(--tw-text-opacity, 1))}.text-\[\#D4C5B6\]{--tw-text-opacity:1;color:rgb(212 197 182 / var(--tw-text-opacity, 1))}.text-\[\#E5D9CC\]{--tw-text-opacity:1;color:rgb(229 217 204 / var(--tw-text-opacity, 1))}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-yellow-300{--tw-text-opacity:1;color:rgb(253 224 71 / var(--tw-text-opacity, 1))}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_12px_\#fff\]{--tw-shadow:0 0 12px #fff;--tw-shadow-colored:0 0 12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:bg-white\/10:hover{background-color:rgb(255 255 255 / 0.1)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.group:hover .group-hover\:text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:col-span-1{grid-column:span 1 / span 1}.sm\:inline-block{display:inline-block}.sm\:h-\[370px\]{height:370px}.sm\:w-20{width:5rem}.sm\:w-28{width:7rem}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:gap-3{gap:0.75rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 768px){.md\:h-48{height:12rem}.md\:w-44{width:11rem}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:justify-start{justify-content:flex-start}.md\:p-8{padding:2rem}.md\:text-left{text-align:left}.md\:text-5xl{font-size:3rem;line-height:1}}@media (min-width: 1024px){.lg\:bottom-4{bottom:1rem}.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid{display:grid}.lg\:hidden{display:none}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}}</style><link rel="apple-touch-icon" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%2318120F%22%2F%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22230%22%20r%3D%22120%22%20fill%3D%22%232A1F19%22%20stroke%3D%22%23F59E0B%22%20stroke-width%3D%2210%22%2F%3E%3Ctext%20x%3D%22256%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-size%3D%22120%22%20fill%3D%22%23F59E0B%22%20font-family%3D%22serif%22%20font-weight%3D%22bold%22%3EE%3C%2Ftext%3E%3Ctext%20x%3D%22256%22%20y%3D%22425%22%20text-anchor%3D%22middle%22%20font-size%3D%2254%22%20fill%3D%22%23FDF8F0%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22800%22%20letter-spacing%3D%226%22%3EENCAEL%3C%2Ftext%3E%3C%2Fsvg%3E"><link rel="manifest" href="blob:https://55459pw2axqwimzgt2qfmxk1goyeg5wt85h4nzw01vi77np7dy-h1039199418.scf.usercontent.goog/25d2fcf5-052c-43a0-87ff-9dbc32b88992"></head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== СТАРТОВЫЙ ЭКРАН ==================== -->
+  <div id="startScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#110D0B]/95 backdrop-blur-md overflow-y-auto">
+    <div class="glass-panel max-w-3xl w-full rounded-3xl p-6 md:p-8 shadow-2xl border border-amber-500/30 my-auto">
+      <div class="flex flex-col md:flex-row items-center gap-6">
+        <!-- Портрет Бренд-шефа Encael -->
+        <div class="relative shrink-0">
+          <div class="w-40 h-44 md:w-44 md:h-48 rounded-2xl overflow-hidden border-2 border-amber-500/50 bg-gradient-to-b from-[#2E241E] to-[#171210] shadow-xl flex items-center justify-center" id="startAvatarContainer">
+        <svg viewBox="0 0 200 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#352821"></stop>
+              <stop offset="100%" stop-color="#171210"></stop>
+            </linearGradient>
+            <linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E5B692"></stop>
+              <stop offset="55%" stop-color="#D49E77"></stop>
+              <stop offset="100%" stop-color="#B9825C"></stop>
+            </linearGradient>
+            <linearGradient id="jacketGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#222225"></stop>
+              <stop offset="100%" stop-color="#0E0E10"></stop>
+            </linearGradient>
+          </defs>
+          <rect width="200" height="220" fill="url(#bgGrad)"></rect>
+          <circle cx="100" cy="95" r="78" fill="#D97706" opacity="0.14"></circle>
+          <path d="M 80 144 L 80 175 L 120 175 L 120 144 Z" fill="#C48D67"></path>
+          <path d="M 22 220 C 26 176, 55 162, 100 162 C 145 162, 174 176, 178 220 Z" fill="url(#jacketGrad)"></path>
+          <path d="M 68 164 L 100 198 L 132 164 L 122 158 L 100 180 L 78 158 Z" fill="#18181B" stroke="#333" stroke-width="1"></path>
+          <path d="M 100 180 L 100 220" stroke="#2D2D32" stroke-width="2"></path>
+          <circle cx="90" cy="193" r="2.3" fill="#3F3F46"></circle>
+          <circle cx="90" cy="207" r="2.3" fill="#3F3F46"></circle>
+          <text x="122" y="196" fill="#EAB308" font-family="Georgia, serif" font-size="9.5" font-weight="bold" letter-spacing="1.2">ENCAEL</text>
+          <ellipse cx="55" cy="102" rx="7" ry="13" fill="#C68E68"></ellipse>
+          <ellipse cx="145" cy="102" rx="7" ry="13" fill="#C68E68"></ellipse>
+          <path d="M 57 76 C 55 44, 145 44, 143 76 C 145 112, 136 146, 100 151 C 64 146, 55 112, 57 76 Z" fill="url(#skinGrad)"></path>
+          <ellipse cx="100" cy="65" rx="26" ry="11" fill="#F6D2B5" opacity="0.45"></ellipse>
+          <path d="M 54 78 C 48 56, 58 34, 74 30 C 82 22, 102 20, 114 27 C 130 24, 146 38, 147 58 C 151 67, 148 77, 144 82 C 142 63, 130 53, 100 53 C 70 53, 58 63, 54 78 Z" fill="#1B1614"></path>
+          <path d="M 64 42 Q 74 28 86 38 Q 98 24 112 36 Q 124 26 135 42" fill="none" stroke="#382E29" stroke-width="3" stroke-linecap="round"></path>
+          <path d="M 73 48 Q 88 37 102 46 Q 116 37 128 48" fill="none" stroke="#2D2420" stroke-width="2.5" stroke-linecap="round"></path>
+          <path d="M 68 83 Q 80 78 92 83" fill="none" stroke="#1E1815" stroke-width="4.2" stroke-linecap="round"></path>
+          <path d="M 108 83 Q 120 78 132 83" fill="none" stroke="#1E1815" stroke-width="4.2" stroke-linecap="round"></path>
+          <ellipse cx="81" cy="92" rx="8.5" ry="5" fill="#FAF6F2"></ellipse>
+          <circle cx="81" cy="92" r="4" fill="#231712"></circle>
+          <circle cx="82.3" cy="90.8" r="1.2" fill="#FFFFFF"></circle>
+          <ellipse cx="119" cy="92" rx="8.5" ry="5" fill="#FAF6F2"></ellipse>
+          <circle cx="119" cy="92" r="4" fill="#231712"></circle>
+          <circle cx="120.3" cy="90.8" r="1.2" fill="#FFFFFF"></circle>
+          <path d="M 100 88 L 95 109 Q 100 113 105 109 Z" fill="#C98F68" opacity="0.65"></path>
+          <path d="M 94 109 Q 100 114 106 109" fill="none" stroke="#9D6846" stroke-width="2" stroke-linecap="round"></path>
+          <path d="M 57 98 C 56 128, 72 153, 100 155 C 128 153, 144 128, 143 98 C 140 114, 132 126, 120 128 C 113 120, 87 120, 80 128 C 68 126, 60 114, 57 98 Z" fill="#221B18"></path>
+          <path d="M 79 121 Q 100 113 121 121 Q 116 126 100 124 Q 84 126 79 121 Z" fill="#2B211C"></path>
+          <path d="M 94 132 L 106 132 L 103 144 L 97 144 Z" fill="#221B18"></path>
+          <path d="M 87 125 Q 100 129 113 125" fill="none" stroke="#9C5A4C" stroke-width="3.2" stroke-linecap="round"></path>
+        </svg>
+      </div>
+          <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-amber-600 text-white text-[10px] font-extrabold tracking-widest uppercase px-3 py-1 rounded-full shadow-lg whitespace-nowrap">
+            BRAND CHEF • ENCAEL
+          </div>
+        </div>
+
+        <!-- Описание игры -->
+        <div class="flex-1 text-center md:text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold mb-2">
+            <span>🔥</span> Гастрономический симулятор • Expanded Edition
+          </div>
+          <h1 class="font-serif-brand text-3xl md:text-5xl font-bold text-cream leading-tight mb-2">
+            ENCAEL: Империя Бренд-шефа
+          </h1>
+          <p class="text-sm text-[#C9BBAE] leading-relaxed mb-4">
+            Пройдите путь от шеф-повара локального бистро до легенды мировой гастрономии с 10 уровнями карьеры, безлимитным конструктором авторских рецептов, 5 ресторанными концепциями, B2B-контрактами, проверками ХАССП и кулинарными дуэлями.
+          </p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-5 text-left">
+            <div class="bg-[#1B1512] p-2.5 rounded-xl border border-white/5">
+              <div class="text-amber-400 text-xs font-bold">♾️ Безлимит меню</div>
+              <div class="text-[11px] text-[#9E8F82]">Сотни авторских блюд</div>
+            </div>
+            <div class="bg-[#1B1512] p-2.5 rounded-xl border border-white/5">
+              <div class="text-amber-400 text-xs font-bold">🎖️ 10 Уровней XP</div>
+              <div class="text-[11px] text-[#9E8F82]">Перки и редкие продукты</div>
+            </div>
+            <div class="bg-[#1B1512] p-2.5 rounded-xl border border-white/5">
+              <div class="text-amber-400 text-xs font-bold">🏛️ 5 Проектов</div>
+              <div class="text-[11px] text-[#9E8F82]">От бистро до Fine Dining</div>
+            </div>
+            <div class="bg-[#1B1512] p-2.5 rounded-xl border border-white/5">
+              <div class="text-amber-400 text-xs font-bold">🤝 B2B и Дуэли</div>
+              <div class="text-[11px] text-[#9E8F82]">Контракты и фестивали</div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+            <button id="btnContinueCareer" onclick="Game.continueSavedGame()" class="hidden btn-copper touch-btn px-6 py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 animate-glow">
+              <span>▶</span> Продолжить (<span id="savedDayLabel">День 1 • Ур. 1</span>)
+            </button>
+            <button onclick="Game.startNewGame()" class="btn-copper touch-btn px-6 py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+              <span>🔥</span> Новая карьера Бренд-шефа
+            </button>
+            <button onclick="UI.openShareModal()" class="btn-dark touch-btn px-4 py-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2">
+              <span>✈️</span> Telegram / Поделиться
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ОСНОВНОЙ ИГРОВОЙ ИНТЕРФЕЙС ==================== -->
+  <div id="gameContainer" class="hidden flex-1 flex flex-col max-w-[1520px] w-full mx-auto px-2.5 sm:px-4 py-2 gap-2.5">
+
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ СТАТУСА (HUD) -->
+    <header class="glass-panel rounded-2xl px-3 py-2 flex flex-wrap items-center justify-between gap-2.5 shadow-lg">
+      <!-- Профиль Шефа Encael и Уровень -->
+      <div class="flex items-center gap-2.5">
+        <div class="relative">
+          <div class="w-11 h-12 rounded-xl overflow-hidden border border-amber-500/50 bg-[#231B17] shrink-0" id="hudAvatar">
+        <svg viewBox="0 0 200 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#352821"></stop>
+              <stop offset="100%" stop-color="#171210"></stop>
+            </linearGradient>
+            <linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E5B692"></stop>
+              <stop offset="55%" stop-color="#D49E77"></stop>
+              <stop offset="100%" stop-color="#B9825C"></stop>
+            </linearGradient>
+            <linearGradient id="jacketGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#222225"></stop>
+              <stop offset="100%" stop-color="#0E0E10"></stop>
+            </linearGradient>
+          </defs>
+          <rect width="200" height="220" fill="url(#bgGrad)"></rect>
+          <circle cx="100" cy="95" r="78" fill="#D97706" opacity="0.14"></circle>
+          <path d="M 80 144 L 80 175 L 120 175 L 120 144 Z" fill="#C48D67"></path>
+          <path d="M 22 220 C 26 176, 55 162, 100 162 C 145 162, 174 176, 178 220 Z" fill="url(#jacketGrad)"></path>
+          <path d="M 68 164 L 100 198 L 132 164 L 122 158 L 100 180 L 78 158 Z" fill="#18181B" stroke="#333" stroke-width="1"></path>
+          <path d="M 100 180 L 100 220" stroke="#2D2D32" stroke-width="2"></path>
+          <circle cx="90" cy="193" r="2.3" fill="#3F3F46"></circle>
+          <circle cx="90" cy="207" r="2.3" fill="#3F3F46"></circle>
+          <text x="122" y="196" fill="#EAB308" font-family="Georgia, serif" font-size="9.5" font-weight="bold" letter-spacing="1.2">ENCAEL</text>
+          <ellipse cx="55" cy="102" rx="7" ry="13" fill="#C68E68"></ellipse>
+          <ellipse cx="145" cy="102" rx="7" ry="13" fill="#C68E68"></ellipse>
+          <path d="M 57 76 C 55 44, 145 44, 143 76 C 145 112, 136 146, 100 151 C 64 146, 55 112, 57 76 Z" fill="url(#skinGrad)"></path>
+          <ellipse cx="100" cy="65" rx="26" ry="11" fill="#F6D2B5" opacity="0.45"></ellipse>
+          <path d="M 54 78 C 48 56, 58 34, 74 30 C 82 22, 102 20, 114 27 C 130 24, 146 38, 147 58 C 151 67, 148 77, 144 82 C 142 63, 130 53, 100 53 C 70 53, 58 63, 54 78 Z" fill="#1B1614"></path>
+          <path d="M 64 42 Q 74 28 86 38 Q 98 24 112 36 Q 124 26 135 42" fill="none" stroke="#382E29" stroke-width="3" stroke-linecap="round"></path>
+          <path d="M 73 48 Q 88 37 102 46 Q 116 37 128 48" fill="none" stroke="#2D2420" stroke-width="2.5" stroke-linecap="round"></path>
+          <path d="M 68 83 Q 80 78 92 83" fill="none" stroke="#1E1815" stroke-width="4.2" stroke-linecap="round"></path>
+          <path d="M 108 83 Q 120 78 132 83" fill="none" stroke="#1E1815" stroke-width="4.2" stroke-linecap="round"></path>
+          <ellipse cx="81" cy="92" rx="8.5" ry="5" fill="#FAF6F2"></ellipse>
+          <circle cx="81" cy="92" r="4" fill="#231712"></circle>
+          <circle cx="82.3" cy="90.8" r="1.2" fill="#FFFFFF"></circle>
+          <ellipse cx="119" cy="92" rx="8.5" ry="5" fill="#FAF6F2"></ellipse>
+          <circle cx="119" cy="92" r="4" fill="#231712"></circle>
+          <circle cx="120.3" cy="90.8" r="1.2" fill="#FFFFFF"></circle>
+          <path d="M 100 88 L 95 109 Q 100 113 105 109 Z" fill="#C98F68" opacity="0.65"></path>
+          <path d="M 94 109 Q 100 114 106 109" fill="none" stroke="#9D6846" stroke-width="2" stroke-linecap="round"></path>
+          <path d="M 57 98 C 56 128, 72 153, 100 155 C 128 153, 144 128, 143 98 C 140 114, 132 126, 120 128 C 113 120, 87 120, 80 128 C 68 126, 60 114, 57 98 Z" fill="#221B18"></path>
+          <path d="M 79 121 Q 100 113 121 121 Q 116 126 100 124 Q 84 126 79 121 Z" fill="#2B211C"></path>
+          <path d="M 94 132 L 106 132 L 103 144 L 97 144 Z" fill="#221B18"></path>
+          <path d="M 87 125 Q 100 129 113 125" fill="none" stroke="#9C5A4C" stroke-width="3.2" stroke-linecap="round"></path>
+        </svg>
+      </div>
+          <span id="hudLevelBadge" class="absolute -bottom-1.5 -right-1.5 bg-amber-600 text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded-md border border-[#14100E]">УР.1</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-serif-brand font-bold text-base sm:text-lg text-cream leading-none">Шеф Encael</span>
+            <span id="hudRankTitle" class="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full font-bold">Шеф бистро</span>
+          </div>
+          <!-- Шкала XP уровня -->
+          <div class="flex items-center gap-1.5 mt-1">
+            <div class="w-24 sm:w-28 h-1.5 bg-[#120E0C] rounded-full overflow-hidden border border-white/10">
+              <div id="hudXpBar" class="h-full bg-gradient-to-r from-amber-500 to-yellow-300 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <span id="hudXpText" class="text-[10px] text-[#B8A99A] font-semibold">0/150 XP</span>
+          </div>
+          <!-- Переключатель ресторанов -->
+          <div class="flex items-center gap-1.5 mt-1">
+            <select id="projectSelector" onchange="Game.switchProject(this.value)" class="bg-[#181311] text-amber-300 text-[11px] font-semibold px-2 py-0.5 rounded-lg border border-amber-500/30 focus:outline-none">
+            </select>
+            <span id="projectConceptBadge" class="hidden sm:inline-block text-[10px] text-[#B8A99A] bg-white/5 px-2 py-0.5 rounded-md">Авторское бистро</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ключевые показатели -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Бюджет -->
+        <div class="bg-[#181311] px-2.5 py-1.5 rounded-xl border border-white/10">
+          <div class="text-[9px] uppercase tracking-wider text-[#9E8F82]">Бюджет</div>
+          <div id="hudMoney" class="text-xs sm:text-sm font-extrabold text-emerald-400">450 000 ₽</div>
+        </div>
+
+        <!-- Рейтинг и Звёзды -->
+        <div class="bg-[#181311] px-2.5 py-1.5 rounded-xl border border-white/10">
+          <div class="text-[9px] uppercase tracking-wider text-[#9E8F82]">Рейтинг</div>
+          <div class="flex items-center gap-1 text-xs sm:text-sm font-extrabold text-amber-400">
+            <span>★</span><span id="hudRating">4.20</span>
+            <span id="hudStars" class="text-[11px] text-yellow-300"></span>
+          </div>
+        </div>
+
+        <!-- Энергия и ХАССП -->
+        <div class="bg-[#181311] px-2.5 py-1.5 rounded-xl border border-white/10">
+          <div class="flex justify-between text-[9px] uppercase tracking-wider text-[#9E8F82] gap-2">
+            <span>Энергия</span>
+            <span id="hudEnergyText" class="text-amber-300 font-bold">100%</span>
+          </div>
+          <div class="w-16 sm:w-20 h-1.5 bg-[#2D2420] rounded-full overflow-hidden mt-1">
+            <div id="hudEnergyBar" class="h-full bg-gradient-to-r from-amber-500 to-yellow-400 transition-all duration-300" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <!-- День, Время и Скорость -->
+        <div class="bg-[#181311] px-2.5 py-1.5 rounded-xl border border-white/10 flex items-center gap-2">
+          <div>
+            <div class="text-[9px] uppercase tracking-wider text-[#9E8F82]" id="hudDay">День 1 • 12:00</div>
+            <div class="text-[11px] font-bold text-cream" id="hudShiftStatus">Дневной сервис</div>
+          </div>
+          <div class="flex items-center gap-0.5 bg-[#120E0C] p-1 rounded-lg border border-white/10">
+            <button onclick="Game.setSpeed(0)" id="spd0" class="speed-btn px-2 py-1 rounded text-[11px] font-bold hover:bg-white/10" title="Пауза">⏸</button>
+            <button onclick="Game.setSpeed(1)" id="spd1" class="speed-btn px-2 py-1 rounded text-[11px] font-bold bg-amber-600 text-white" title="1x">1x</button>
+            <button onclick="Game.setSpeed(2)" id="spd2" class="speed-btn px-2 py-1 rounded text-[11px] font-bold hover:bg-white/10" title="2x">2x</button>
+            <button onclick="Game.setSpeed(3)" id="spd3" class="speed-btn px-2 py-1 rounded text-[11px] font-bold hover:bg-white/10" title="3x">3x</button>
+          </div>
+        </div>
+
+        <!-- Кнопки управления -->
+        <div class="flex items-center gap-1">
+          <button onclick="Sound.toggleMute()" id="btnMute" class="btn-dark touch-btn px-2.5 py-2 rounded-xl text-xs" title="Звук">🔊</button>
+          <button onclick="UI.openShareModal()" class="btn-dark touch-btn px-2.5 py-2 rounded-xl text-xs" title="Telegram / Сохранение">⚙️</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ПАНЕЛЬ СЕЗОННОГО ТРЕНДА И СРОЧНОГО СОБЫТИЯ -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+      <!-- Сезонный тренд -->
+      <div class="glass-panel rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 border border-amber-500/20">
+        <div class="flex items-center gap-2.5">
+          <span class="text-lg">📈</span>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-amber-400 font-bold">Гастротренд сезона (+35% к выручке)</div>
+            <div id="seasonTrendText" class="text-xs text-cream font-semibold">Акцент на блюда категории «Горячее / Хоспер» и трюфель</div>
+          </div>
+        </div>
+        <span id="seasonDaysLeft" class="text-[10px] bg-white/10 px-2 py-1 rounded-lg text-[#D4C5B6] shrink-0">3 дн.</span>
+      </div>
+
+      <!-- Баннер срочного события -->
+      <div id="urgentBanner" class="glass-panel rounded-xl px-3.5 py-2 border border-amber-500/40 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span id="urgentIcon" class="text-lg">✨</span>
+          <div>
+            <div id="urgentTitle" class="text-xs font-bold text-amber-300">Смена в разгаре</div>
+            <div id="urgentDesc" class="text-[11px] text-[#C9BBAE]">Следите за чистотой ХАССП, раздачей и отзывами гостей.</div>
+          </div>
+        </div>
+        <button id="urgentActionBtn" onclick="UI.handleUrgentAction()" class="hidden btn-copper px-3 py-1.5 rounded-lg text-xs font-bold shrink-0">
+          Вмешаться
+        </button>
+      </div>
+    </div>
+
+    <!-- ОСНОВНАЯ СЕТКА: СЛЕВА СИМУЛЯЦИЯ, СПРАВА УПРАВЛЕНИЕ -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3">
+
+      <!-- ЛЕВАЯ КОЛОНКА (7 колонок): Живая кухня, зал и действия Шефа -->
+      <section class="lg:col-span-7 flex flex-col gap-2.5">
+        <div class="glass-panel rounded-2xl p-3 flex flex-col flex-1 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <h2 class="font-bold text-sm text-cream" id="canvasProjectTitle">Encael Bistro — Открытая кухня и зал</h2>
+            </div>
+            <div class="flex items-center gap-3 text-xs text-[#B8A99A]">
+              <span>🍽️ Меню: <strong id="statMenuCount" class="text-amber-300">4</strong> поз.</span>
+              <span>🧼 ХАССП: <strong id="statHygiene" class="text-emerald-400">96%</strong></span>
+              <span>👥 Гости: <strong id="statGuestsCount" class="text-cream">0</strong></span>
+              <span>💰 Выручка: <strong id="statTodayRevenue" class="text-emerald-400">0 ₽</strong></span>
+            </div>
+          </div>
+
+          <!-- Игровой Canvas -->
+          <div class="relative w-full h-[300px] sm:h-[370px] bg-[#16110F] rounded-xl overflow-hidden border border-white/10">
+            <canvas id="simCanvas"></canvas>
+
+            <!-- Плавающая подсказка поверх канваса -->
+            <div class="absolute bottom-2.5 left-2.5 right-2.5 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+              <div class="bg-[#14100E]/85 backdrop-blur px-3 py-1.5 rounded-lg border border-white/10 text-[11px] text-[#D4C5B6]">
+                💡 Тапните по станции или столику, чтобы направить туда <strong>Шефа Encael</strong>
+              </div>
+              <div id="activeOrderBadge" class="hidden pointer-events-auto">
+                <button onclick="MiniGame.openExpoChallenge()" class="btn-copper touch-btn px-3.5 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 animate-bounce shadow-lg">
+                  <span>🍽️</span> Собрать VIP-подачу на раздаче!
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Панель быстрых действий Бренд-шефа -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mt-2.5">
+            <button onclick="Game.chefAction('briefing')" class="btn-dark touch-btn p-2 rounded-xl text-left flex flex-col justify-between group">
+              <div class="flex items-center justify-between">
+                <span class="text-sm">🗣️</span>
+                <span class="text-[10px] text-amber-400 font-bold">-15 Эн.</span>
+              </div>
+              <div class="text-[11px] font-bold mt-1 group-hover:text-amber-300">Пятиминутка</div>
+              <div class="text-[9px] text-[#9E8F82]">+Мораль команды</div>
+            </button>
+
+            <button onclick="Game.chefAction('expo')" class="btn-dark touch-btn p-2 rounded-xl text-left flex flex-col justify-between group">
+              <div class="flex items-center justify-between">
+                <span class="text-sm">🔥</span>
+                <span class="text-[10px] text-amber-400 font-bold">-10 Эн.</span>
+              </div>
+              <div class="text-[11px] font-bold mt-1 group-hover:text-amber-300">Встать на Expo</div>
+              <div class="text-[9px] text-[#9E8F82]">Контроль раздачи</div>
+            </button>
+
+            <button onclick="Game.chefAction('guests')" class="btn-dark touch-btn p-2 rounded-xl text-left flex flex-col justify-between group">
+              <div class="flex items-center justify-between">
+                <span class="text-sm">🥂</span>
+                <span class="text-[10px] text-amber-400 font-bold">-10 Эн.</span>
+              </div>
+              <div class="text-[11px] font-bold mt-1 group-hover:text-amber-300">Выйти в зал</div>
+              <div class="text-[9px] text-[#9E8F82]">+Чаевые и рейтинг</div>
+            </button>
+
+            <button onclick="Game.chefAction('haccp')" class="btn-dark touch-btn p-2 rounded-xl text-left flex flex-col justify-between group">
+              <div class="flex items-center justify-between">
+                <span class="text-sm">🧼</span>
+                <span class="text-[10px] text-amber-400 font-bold">-10 Эн.</span>
+              </div>
+              <div class="text-[11px] font-bold mt-1 group-hover:text-amber-300">Аудит ХАССП</div>
+              <div class="text-[9px] text-[#9E8F82]">Чистота и порядок</div>
+            </button>
+
+            <button onclick="Game.chefAction('espresso')" class="btn-dark touch-btn p-2 rounded-xl text-left flex flex-col justify-between group col-span-2 sm:col-span-1">
+              <div class="flex items-center justify-between">
+                <span class="text-sm">☕</span>
+                <span class="text-[10px] text-emerald-400 font-bold">+35 Эн.</span>
+              </div>
+              <div class="text-[11px] font-bold mt-1 group-hover:text-amber-300">Эспрессо</div>
+              <div class="text-[9px] text-[#9E8F82]">Восстановить силы</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Лента событий кухни в реальном времени -->
+        <div class="glass-panel rounded-2xl p-3 shadow-lg">
+          <div class="flex items-center justify-between mb-1.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">📟 Операционный лог кухни и зала</h3>
+            <span class="text-[11px] text-[#9E8F82]" id="logCountLabel">Смена активна</span>
+          </div>
+          <div id="kitchenLog" class="h-24 overflow-y-auto space-y-1 text-xs pr-1">
+          </div>
+        </div>
+      </section>
+
+      <!-- ПРАВАЯ КОЛОНКА (5 колонок): Вкладки управления Бренд-шефа -->
+      <section class="lg:col-span-5 glass-panel rounded-2xl p-3 flex flex-col shadow-xl min-h-[560px]">
+        <!-- Навигационные табы (десктоп/планшет) -->
+        <div class="hidden lg:grid grid-cols-6 gap-1 bg-[#161210] p-1 rounded-xl border border-white/10 mb-3">
+          <button onclick="UI.switchTab('menu')" id="tab-menu" class="nav-tab py-2 px-1 rounded-lg text-[11px] font-bold bg-amber-600 text-white flex flex-col items-center justify-center gap-0.5">
+            <span>📖</span><span>Меню</span>
+          </button>
+          <button onclick="UI.switchTab('rnd')" id="tab-rnd" class="nav-tab py-2 px-1 rounded-lg text-[11px] font-bold text-[#B8A99A] hover:text-white flex flex-col items-center justify-center gap-0.5">
+            <span>🧪</span><span>R&amp;D</span>
+          </button>
+          <button onclick="UI.switchTab('staff')" id="tab-staff" class="nav-tab py-2 px-1 rounded-lg text-[11px] font-bold text-[#B8A99A] hover:text-white flex flex-col items-center justify-center gap-0.5 relative">
+            <span>👨‍🍳</span><span>Команда</span>
+            <span id="staffAlertDot" class="hidden absolute top-1 right-1.5 w-2 h-2 rounded-full bg-rose-500"></span>
+          </button>
+          <button onclick="UI.switchTab('contracts')" id="tab-contracts" class="nav-tab py-2 px-1 rounded-lg text-[11px] font-bold text-[#B8A99A] hover:text-white flex flex-col items-center justify-center gap-0.5 relative">
+            <span>🤝</span><span>B2B/Дуэли</span>
+          </button>
+          <button onclick="UI.switchTab('reviews')" id="tab-reviews" class="nav-tab py-2 px-1 rounded-lg text-[11px] font-bold text-[#B8A99A] hover:text-white flex flex-col items-center justify-center gap-0.5 relative">
+            <span>⭐</span><span>Отзывы</span>
+            <span id="reviewAlertDot" class="hidden absolute top-1 right-1.5 w-2 h-2 rounded-full bg-amber-400"></span>
+          </button>
+          <button onclick="UI.switchTab('empire')" id="tab-empire" class="nav-tab py-2 px-1 rounded-lg text-[11px] font-bold text-[#B8A99A] hover:text-white flex flex-col items-center justify-center gap-0.5">
+            <span>🏛️</span><span>Сеть/Ур.</span>
+          </button>
+        </div>
+
+        <!-- Контент активной вкладки -->
+        <div id="tabContent" class="flex-1 overflow-y-auto pr-1 space-y-3">
+        </div>
+      </section>
+    </main>
+
+    <!-- НИЖНЯЯ НАВИГАЦИЯ ДЛЯ УДОБНОГО УПРАВЛЕНИЯ ОДНОЙ РУКОЙ НА СМАРТФОНАХ И В TELEGRAM -->
+    <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-30 glass-panel border-t border-amber-500/30 px-1.5 pt-1.5 pb-[calc(6px+var(--safe-bottom))] grid grid-cols-6 gap-1">
+      <button onclick="UI.switchTab('menu')" id="mnav-menu" class="m-nav-btn min-h-[44px] rounded-xl flex flex-col items-center justify-center text-[10px] font-bold bg-amber-600 text-white">
+        <span>📖</span><span>Меню</span>
+      </button>
+      <button onclick="UI.switchTab('rnd')" id="mnav-rnd" class="m-nav-btn min-h-[44px] rounded-xl flex flex-col items-center justify-center text-[10px] font-bold text-[#B8A99A]">
+        <span>🧪</span><span>R&amp;D</span>
+      </button>
+      <button onclick="UI.switchTab('staff')" id="mnav-staff" class="m-nav-btn min-h-[44px] rounded-xl flex flex-col items-center justify-center text-[10px] font-bold text-[#B8A99A]">
+        <span>👨‍🍳</span><span>Команда</span>
+      </button>
+      <button onclick="UI.switchTab('contracts')" id="mnav-contracts" class="m-nav-btn min-h-[44px] rounded-xl flex flex-col items-center justify-center text-[10px] font-bold text-[#B8A99A]">
+        <span>🤝</span><span>B2B</span>
+      </button>
+      <button onclick="UI.switchTab('reviews')" id="mnav-reviews" class="m-nav-btn min-h-[44px] rounded-xl flex flex-col items-center justify-center text-[10px] font-bold text-[#B8A99A]">
+        <span>⭐</span><span>Отзывы</span>
+      </button>
+      <button onclick="UI.switchTab('empire')" id="mnav-empire" class="m-nav-btn min-h-[44px] rounded-xl flex flex-col items-center justify-center text-[10px] font-bold text-[#B8A99A]">
+        <span>🏛️</span><span>Сеть</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО: ДИАЛОГИ / СОБЫТИЯ / ДУЭЛИ ==================== -->
+  <div id="dialogueModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="glass-panel max-w-lg w-full rounded-3xl p-6 shadow-2xl border border-amber-500/40">
+      <div class="flex items-center gap-3.5 mb-4">
+        <div id="dlgAvatar" class="w-14 h-14 rounded-2xl bg-[#2B221D] border border-amber-500/40 flex items-center justify-center text-3xl shrink-0"></div>
+        <div>
+          <span id="dlgRole" class="text-[10px] uppercase tracking-widest text-amber-400 font-bold">Персонал</span>
+          <h3 id="dlgName" class="font-serif-brand text-2xl font-bold text-cream">Имя</h3>
+        </div>
+      </div>
+      <p id="dlgText" class="text-sm text-[#E5D9CC] bg-[#181311] p-4 rounded-2xl border border-white/10 leading-relaxed mb-4"></p>
+      <div id="dlgChoices" class="space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО: МИНИ-ИГРА НА РАЗДАЧЕ (EXPO PASS) ==================== -->
+  <div id="expoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="glass-panel max-w-md w-full rounded-3xl p-6 shadow-2xl border border-amber-500/50 text-center">
+      <div class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold mb-2">
+        🔥 КОНТРОЛЬ РАЗДАЧИ (EXPO PASS)
+      </div>
+      <h3 class="font-serif-brand text-2xl font-bold text-cream mb-1" id="expoDishName">Авторская подача</h3>
+      <p class="text-xs text-[#B8A99A] mb-3">1. Выберите финальный акцент. 2. Остановите индикатор прожарки/температуры в золотой зоне!</p>
+
+      <!-- Выбор финального акцента -->
+      <div class="grid grid-cols-3 gap-1.5 mb-4" id="expoGarnishChoices">
+        <button onclick="MiniGame.selectGarnish(0)" class="expo-garnish-btn bg-amber-600/30 border border-amber-400 text-amber-200 py-2 px-2 rounded-xl text-[11px] font-bold">🌿 Микрозелень</button>
+        <button onclick="MiniGame.selectGarnish(1)" class="expo-garnish-btn bg-[#181311] border border-white/10 text-[#C9BBAE] py-2 px-2 rounded-xl text-[11px] font-bold">🖤 Трюфельный соус</button>
+        <button onclick="MiniGame.selectGarnish(2)" class="expo-garnish-btn bg-[#181311] border border-white/10 text-[#C9BBAE] py-2 px-2 rounded-xl text-[11px] font-bold">✨ Сусальное золото</button>
+      </div>
+
+      <!-- Шкала тайминга -->
+      <div class="relative h-10 bg-[#14100E] rounded-2xl border border-white/15 overflow-hidden mb-5">
+        <div id="expoTargetZone" class="absolute top-0 bottom-0 bg-gradient-to-r from-amber-500/40 via-emerald-400/70 to-amber-500/40 border-x-2 border-emerald-300" style="left: 40%; width: 22%;"></div>
+        <div id="expoCursor" class="absolute top-0 bottom-0 w-2 bg-white shadow-[0_0_12px_#fff]" style="left: 0%;"></div>
+      </div>
+
+      <div class="flex gap-3">
+        <button onclick="MiniGame.hitServe()" class="btn-copper touch-btn flex-1 py-3.5 rounded-xl font-extrabold text-sm">
+          🔔 ОТДАТЬ В ЗАЛ!
+        </button>
+        <button onclick="MiniGame.closeExpo()" class="btn-dark touch-btn px-4 py-3.5 rounded-xl text-xs font-semibold">
+          Отмена
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО: ИТОГИ СМЕНЫ / ПОВЫШЕНИЕ УРОВНЯ ==================== -->
+  <div id="summaryModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="glass-panel max-w-md w-full rounded-3xl p-6 shadow-2xl border border-amber-500/40">
+      <div class="text-center mb-4">
+        <div class="text-3xl mb-1">📊</div>
+        <h3 class="font-serif-brand text-3xl font-bold text-cream" id="sumTitle">Итоги смены</h3>
+        <p class="text-xs text-[#9E8F82]" id="sumSubtitle">Финансовый отчёт и опыт бренд-шефа</p>
+      </div>
+      <div id="sumBody" class="space-y-2 text-sm bg-[#171210] p-4 rounded-2xl border border-white/10 mb-5"></div>
+      <button onclick="Game.startNextDay()" class="btn-copper touch-btn w-full py-3.5 rounded-xl font-bold text-sm">
+        ☀️ Начать следующий рабочий день
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО: TELEGRAM MINI APP / НАСТРОЙКИ ==================== -->
+  <div id="shareModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+    <div class="glass-panel max-w-lg w-full rounded-3xl p-6 shadow-2xl border border-amber-500/40 my-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-serif-brand text-2xl font-bold text-cream">✈️ Telegram Mini App и Экспорт</h3>
+        <button onclick="UI.closeShareModal()" class="text-[#9E8F82] hover:text-white text-lg px-2">✕</button>
+      </div>
+      <p class="text-xs text-[#C9BBAE] leading-relaxed mb-3">
+        Игра полностью интегрирована с <strong>Telegram WebApp SDK</strong>. Вы можете отправить свой прогресс друзьям прямо в Telegram или скачать игру одним файлом для публикации на хостинге / в @BotFather.
+      </p>
+
+      <div id="tgStatusBox" class="bg-[#181311] p-3 rounded-xl border border-white/10 mb-3 text-xs flex items-center justify-between">
+        <span class="text-[#9E8F82]">Статус Telegram SDK:</span>
+        <span id="tgStatusText" class="font-bold text-amber-400">Готов к запуску в Telegram</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
+        <button onclick="TelegramBridge.shareResult()" class="btn-copper touch-btn py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2">
+          <span>✈️</span> Поделиться в Telegram
+        </button>
+        <button onclick="UI.downloadGameHTML()" class="btn-dark touch-btn py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2">
+          <span>⬇️</span> Скачать игру (.html)
+        </button>
+        <button onclick="Game.saveGame(); UI.toast('Прогресс сохранён!');" class="btn-dark touch-btn py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2">
+          <span>💾</span> Сохранить прогресс
+        </button>
+        <button onclick="Game.resetSave()" class="btn-dark touch-btn py-2.5 px-3 rounded-xl text-xs font-bold text-rose-400 flex items-center justify-center gap-2">
+          <span>🗑️</span> Сбросить карьеру
+        </button>
+      </div>
+
+      <div class="bg-[#16110F] p-3 rounded-xl border border-white/10 text-[11px] text-[#B8A99A] space-y-1">
+        <div class="font-bold text-amber-400">Как открыть внутри Telegram:</div>
+        <div>1. Скачайте файл игры и переименуйте в <code>index.html</code>.</div>
+        <div>2. Загрузите на бесплатный HTTPS-хостинг (Netlify Drop, Vercel или GitHub Pages).</div>
+        <div>3. В <strong>@BotFather</strong> отправьте <code>/newapp</code> и вставьте полученную HTTPS-ссылку.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ВСПЛЫВАЮЩИЕ УВЕДОМЛЕНИЯ (TOASTS) -->
+  <div id="toastContainer" class="fixed bottom-16 lg:bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. ПОРТРЕТ БРЕНД-ШЕФА ENCAEL (SVG-АВАТАР НА ОСНОВЕ ФОТО)
+     * =========================================================================
+     */
+    function getEncaelAvatarSVG(mood = 'confident') {
+      const browOffset = mood === 'focused' ? 2 : (mood === 'happy' ? -2 : 0);
+      const mouthPath = mood === 'happy'
+        ? 'M 86 124 Q 100 133 114 124'
+        : (mood === 'focused' ? 'M 88 126 Q 100 125 112 126' : 'M 87 125 Q 100 129 113 125');
+
+      return `
+        <svg viewBox="0 0 200 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#352821"/>
+              <stop offset="100%" stop-color="#171210"/>
+            </linearGradient>
+            <linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E5B692"/>
+              <stop offset="55%" stop-color="#D49E77"/>
+              <stop offset="100%" stop-color="#B9825C"/>
+            </linearGradient>
+            <linearGradient id="jacketGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#222225"/>
+              <stop offset="100%" stop-color="#0E0E10"/>
+            </linearGradient>
+          </defs>
+          <rect width="200" height="220" fill="url(#bgGrad)"/>
+          <circle cx="100" cy="95" r="78" fill="#D97706" opacity="0.14"/>
+          <path d="M 80 144 L 80 175 L 120 175 L 120 144 Z" fill="#C48D67"/>
+          <path d="M 22 220 C 26 176, 55 162, 100 162 C 145 162, 174 176, 178 220 Z" fill="url(#jacketGrad)"/>
+          <path d="M 68 164 L 100 198 L 132 164 L 122 158 L 100 180 L 78 158 Z" fill="#18181B" stroke="#333" stroke-width="1"/>
+          <path d="M 100 180 L 100 220" stroke="#2D2D32" stroke-width="2"/>
+          <circle cx="90" cy="193" r="2.3" fill="#3F3F46"/>
+          <circle cx="90" cy="207" r="2.3" fill="#3F3F46"/>
+          <text x="122" y="196" fill="#EAB308" font-family="Georgia, serif" font-size="9.5" font-weight="bold" letter-spacing="1.2">ENCAEL</text>
+          <ellipse cx="55" cy="102" rx="7" ry="13" fill="#C68E68"/>
+          <ellipse cx="145" cy="102" rx="7" ry="13" fill="#C68E68"/>
+          <path d="M 57 76 C 55 44, 145 44, 143 76 C 145 112, 136 146, 100 151 C 64 146, 55 112, 57 76 Z" fill="url(#skinGrad)"/>
+          <ellipse cx="100" cy="65" rx="26" ry="11" fill="#F6D2B5" opacity="0.45"/>
+          <path d="M 54 78 C 48 56, 58 34, 74 30 C 82 22, 102 20, 114 27 C 130 24, 146 38, 147 58 C 151 67, 148 77, 144 82 C 142 63, 130 53, 100 53 C 70 53, 58 63, 54 78 Z" fill="#1B1614"/>
+          <path d="M 64 42 Q 74 28 86 38 Q 98 24 112 36 Q 124 26 135 42" fill="none" stroke="#382E29" stroke-width="3" stroke-linecap="round"/>
+          <path d="M 73 48 Q 88 37 102 46 Q 116 37 128 48" fill="none" stroke="#2D2420" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M 68 ${83 + browOffset} Q 80 ${78 + browOffset} 92 ${83 + browOffset}" fill="none" stroke="#1E1815" stroke-width="4.2" stroke-linecap="round"/>
+          <path d="M 108 ${83 + browOffset} Q 120 ${78 + browOffset} 132 ${83 + browOffset}" fill="none" stroke="#1E1815" stroke-width="4.2" stroke-linecap="round"/>
+          <ellipse cx="81" cy="92" rx="8.5" ry="5" fill="#FAF6F2"/>
+          <circle cx="81" cy="92" r="4" fill="#231712"/>
+          <circle cx="82.3" cy="90.8" r="1.2" fill="#FFFFFF"/>
+          <ellipse cx="119" cy="92" rx="8.5" ry="5" fill="#FAF6F2"/>
+          <circle cx="119" cy="92" r="4" fill="#231712"/>
+          <circle cx="120.3" cy="90.8" r="1.2" fill="#FFFFFF"/>
+          <path d="M 100 88 L 95 109 Q 100 113 105 109 Z" fill="#C98F68" opacity="0.65"/>
+          <path d="M 94 109 Q 100 114 106 109" fill="none" stroke="#9D6846" stroke-width="2" stroke-linecap="round"/>
+          <path d="M 57 98 C 56 128, 72 153, 100 155 C 128 153, 144 128, 143 98 C 140 114, 132 126, 120 128 C 113 120, 87 120, 80 128 C 68 126, 60 114, 57 98 Z" fill="#221B18"/>
+          <path d="M 79 121 Q 100 113 121 121 Q 116 126 100 124 Q 84 126 79 121 Z" fill="#2B211C"/>
+          <path d="M 94 132 L 106 132 L 103 144 L 97 144 Z" fill="#221B18"/>
+          <path d="${mouthPath}" fill="none" stroke="#9C5A4C" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * 2. ИНТЕГРАЦИЯ TELEGRAM MINI APP SDK
+     * =========================================================================
+     */
+    const TelegramBridge = {
+      tg: null,
+      isTg: false,
+      user: null,
+
+      init() {
+        try {
+          if (window.Telegram && window.Telegram.WebApp) {
+            this.tg = window.Telegram.WebApp;
+            this.tg.ready();
+            if (this.tg.initData || this.tg.platform !== 'unknown') {
+              this.isTg = true;
+              this.tg.expand();
+              if (this.tg.setHeaderColor) this.tg.setHeaderColor('#14100E');
+              if (this.tg.setBackgroundColor) this.tg.setBackgroundColor('#14100E');
+              if (this.tg.enableClosingConfirmation) this.tg.enableClosingConfirmation();
+              this.user = this.tg.initDataUnsafe?.user || null;
+
+              const statusEl = document.getElementById('tgStatusText');
+              if (statusEl) {
+                statusEl.textContent = this.user
+                  ? `Подключено: ${this.user.first_name} (@${this.user.username || 'chef'})`
+                  : `Telegram WebApp (${this.tg.platform})`;
+                statusEl.className = 'font-bold text-emerald-400';
+              }
+            }
+          }
+        } catch (e) {}
+      },
+
+      haptic(type = 'light') {
+        try {
+          if (this.isTg && this.tg?.HapticFeedback) {
+            if (type === 'success') this.tg.HapticFeedback.notificationOccurred('success');
+            else if (type === 'error') this.tg.HapticFeedback.notificationOccurred('error');
+            else this.tg.HapticFeedback.impactOccurred(type);
+          }
+        } catch (e) {}
+      },
+
+      shareResult() {
+        const s = Game.state;
+        const proj = Game.getActiveProject();
+        const text = `👨‍🍳 Моя ресторанная империя в «ENCAEL: Империя Бренд-шефа»!\n🎖️ Уровень ${s.level}: ${Game.getLevelInfo().title}\n🏛️ Проект: ${proj.name} (★${proj.rating.toFixed(2)})\n📖 Авторских блюд в меню: ${s.menu.length}\n💰 Бюджет: ${Game.formatMoney(s.money)}`;
+
+        if (this.isTg && this.tg?.openTelegramLink) {
+          const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(text)}`;
+          this.tg.openTelegramLink(shareUrl);
+        } else {
+          const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(text)}`;
+          window.open(shareUrl, '_blank');
+        }
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 3. ЗВУКОВОЙ ДВИЖОК (WEB AUDIO API)
+     * =========================================================================
+     */
+    const Sound = {
+      ctx: null,
+      muted: false,
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      },
+
+      toggleMute() {
+        this.muted = !this.muted;
+        document.getElementById('btnMute').textContent = this.muted ? '🔇' : '🔊';
+        UI.toast(this.muted ? 'Звук выключен' : 'Звук включён');
+      },
+
+      playTone(freq, type = 'sine', duration = 0.12, gainVal = 0.08, delay = 0) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      },
+
+      bell() {
+        this.playTone(1046.5, 'sine', 0.35, 0.11, 0);
+        this.playTone(1567.98, 'triangle', 0.45, 0.06, 0.04);
+      },
+
+      coin() {
+        this.playTone(987.77, 'sine', 0.1, 0.07, 0);
+        this.playTone(1318.51, 'sine', 0.22, 0.08, 0.08);
+      },
+
+      levelUp() {
+        this.playTone(523.25, 'triangle', 0.14, 0.09, 0);
+        this.playTone(659.25, 'triangle', 0.14, 0.09, 0.1);
+        this.playTone(783.99, 'triangle', 0.16, 0.09, 0.2);
+        this.playTone(1046.5, 'sine', 0.4, 0.12, 0.32);
+      },
+
+      click() {
+        TelegramBridge.haptic('light');
+        this.playTone(420, 'triangle', 0.05, 0.04, 0);
+      },
+
+      alert() {
+        TelegramBridge.haptic('medium');
+        this.playTone(440, 'sawtooth', 0.15, 0.06, 0);
+        this.playTone(349.23, 'sawtooth', 0.22, 0.06, 0.16);
+      },
+
+      success() {
+        TelegramBridge.haptic('success');
+        this.playTone(523.25, 'triangle', 0.12, 0.08, 0);
+        this.playTone(659.25, 'triangle', 0.12, 0.08, 0.09);
+        this.playTone(783.99, 'triangle', 0.25, 0.09, 0.18);
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 4. БАЗА ДАННЫХ: УРОВНИ, ИНГРЕДИЕНТЫ, ТЕХНИКИ, ПРОЕКТЫ, КОНТРАКТЫ
+     * =========================================================================
+     */
+    const CAREER_LEVELS = [
+      { level: 1, xpNeeded: 150, title: 'Шеф бистро', perk: 'Старт карьеры: базовый набор продуктов и 6 столов' },
+      { level: 2, xpNeeded: 320, title: 'Шеф-новатор', perk: 'Открыт проект «Pasta & Bar Lab» и фермерские деликатесы' },
+      { level: 3, xpNeeded: 550, title: 'Мастер фудкоста', perk: 'Перк: -10% себестоимости продуктов при создании блюд' },
+      { level: 4, xpNeeded: 850, title: 'Бренд-шеф сети', perk: 'Открыт проект «Encael Fire & Smoke» и премиум-отрубы' },
+      { level: 5, xpNeeded: 1200, title: 'Харизматичный лидер', perk: 'Перк: +15% к скорости приготовления всей команды' },
+      { level: 6, xpNeeded: 1650, title: 'Маэстро гастрономии', perk: 'Открыт проект «Encael Bakery & Pastry» и редкие морепродукты' },
+      { level: 7, xpNeeded: 2200, title: 'Звезда ресторанных гидов', perk: 'Перк: +25% к потоку VIP-гостей и гастрокритиков' },
+      { level: 8, xpNeeded: 2900, title: 'Архитектор высокой кухни', perk: 'Открыт флагман «Atelier Encael Fine Dining»' },
+      { level: 9, xpNeeded: 3700, title: 'Гастрономический визионер', perk: 'Перк: +20% к среднему чеку во всех проектах сети' },
+      { level: 10, xpNeeded: 5000, title: 'Легенда мировой гастрономии', perk: 'Перк: Максимальный престиж и золотой статус ENCAEL' }
+    ];
+
+    const DISH_CATEGORIES = [
+      { id: 'starter', name: 'Закуски / Крудо', icon: '🥗', basePrice: 850 },
+      { id: 'soup', name: 'Супы и бульоны', icon: '🍲', basePrice: 790 },
+      { id: 'hot', name: 'Горячее / Хоспер', icon: '🥩', basePrice: 1690 },
+      { id: 'pasta', name: 'Паста и ризотто', icon: '🍝', basePrice: 1190 },
+      { id: 'dessert', name: 'Десерты и выпечка', icon: '🍰', basePrice: 690 },
+      { id: 'drink', name: 'Авторские напитки', icon: '🍹', basePrice: 550 }
+    ];
+
+    const INGREDIENTS_DB = [
+      // Уровень 1 (Базовые и локальные)
+      { id: 'ribeye', name: 'Мраморная говядина', cost: 420, quality: 20, icon: '🥩', minLvl: 1, tier: 'Базовый' },
+      { id: 'salmon', name: 'Лосось дикий', cost: 340, quality: 16, icon: '🐟', minLvl: 1, tier: 'Базовый' },
+      { id: 'burrata', name: 'Фермерская буррата', cost: 240, quality: 14, icon: '🧀', minLvl: 1, tier: 'Базовый' },
+      { id: 'porcini', name: 'Белые грибы', cost: 210, quality: 13, icon: '🍄', minLvl: 1, tier: 'Базовый' },
+      { id: 'duck', name: 'Утиная грудка', cost: 290, quality: 16, icon: '🦆', minLvl: 1, tier: 'Базовый' },
+      { id: 'tomato_uzb', name: 'Розовые томаты', cost: 130, quality: 9, icon: '🍅', minLvl: 1, tier: 'Базовый' },
+      { id: 'cream_cheese', name: 'Крем-чиз и сливки', cost: 150, quality: 10, icon: '🥛', minLvl: 1, tier: 'Базовый' },
+      { id: 'yuzu', name: 'Юдзу и цитрусы', cost: 180, quality: 12, icon: '🍋', minLvl: 1, tier: 'Базовый' },
+
+      // Уровень 2-3 (Фермерские и авторские)
+      { id: 'truffle', name: 'Чёрный трюфель', cost: 380, quality: 23, icon: '🖤', minLvl: 2, tier: 'Фермерский' },
+      { id: 'artichoke', name: 'Римские артишоки', cost: 260, quality: 15, icon: '🌿', minLvl: 2, tier: 'Фермерский' },
+      { id: 'pistachio', name: 'Сицилийская фисташка', cost: 250, quality: 15, icon: '🥜', minLvl: 2, tier: 'Фермерский' },
+      { id: 'scallop', name: 'Морской гребешок', cost: 370, quality: 21, icon: '🐚', minLvl: 3, tier: 'Фермерский' },
+      { id: 'lamb_rack', name: 'Каре ягнёнка', cost: 440, quality: 22, icon: '🍖', minLvl: 3, tier: 'Фермерский' },
+      { id: 'chocolate_val', name: 'Шоколад Valrhona 70%', cost: 270, quality: 17, icon: '🍫', minLvl: 3, tier: 'Фермерский' },
+
+      // Уровень 4-5 (Премиум)
+      { id: 'crab', name: 'Камчатский краб', cost: 490, quality: 26, icon: '🦀', minLvl: 4, tier: 'Премиум' },
+      { id: 'morels', name: 'Сморчки в сливочном демигласе', cost: 360, quality: 20, icon: '🍄‍🟫', minLvl: 4, tier: 'Премиум' },
+      { id: 'foie_gras', name: 'Фуа-гра', cost: 520, quality: 27, icon: '🥇', minLvl: 5, tier: 'Премиум' },
+      { id: 'black_cod', name: 'Чёрная треска', cost: 460, quality: 24, icon: '🐠', minLvl: 5, tier: 'Премиум' },
+
+      // Уровень 6-8 (Редкие деликатесы)
+      { id: 'wagyu', name: 'Говядина Вагю A5', cost: 690, quality: 34, icon: '🥩', minLvl: 6, tier: 'Редкий' },
+      { id: 'sea_urchin', name: 'Икра морского ежа', cost: 580, quality: 30, icon: '🟠', minLvl: 6, tier: 'Редкий' },
+      { id: 'caviar', name: 'Осетровая чёрная икра', cost: 650, quality: 33, icon: '⚫', minLvl: 7, tier: 'Редкий' },
+      { id: 'saffron', name: 'Иранский шафран', cost: 430, quality: 25, icon: '🌺', minLvl: 7, tier: 'Редкий' },
+      { id: 'white_truffle', name: 'Белый трюфель Альба', cost: 780, quality: 38, icon: '⚪', minLvl: 8, tier: 'Легендарный' },
+      { id: 'langoustine', name: 'Дикие лангустины', cost: 540, quality: 28, icon: '🦐', minLvl: 8, tier: 'Легендарный' }
+    ];
+
+    const TECHNIQUES_DB = [
+      { id: 'grill', name: 'Хоспер и открытый огонь', multCost: 1.05, quality: 12, icon: '🔥', minLvl: 1 },
+      { id: 'sousvide', name: 'Су-вид 62°C', multCost: 1.1, quality: 15, icon: '🌡️', minLvl: 1 },
+      { id: 'ferment', name: 'Авторская ферментация', multCost: 1.08, quality: 16, icon: '🏺', minLvl: 2 },
+      { id: 'smoke', name: 'Копчение на ольхе', multCost: 1.06, quality: 13, icon: '💨', minLvl: 2 },
+      { id: 'espuma', name: 'Эмульсия и сифон', multCost: 1.12, quality: 18, icon: '🫧', minLvl: 3 },
+      { id: 'dryage', name: 'Выдержка Dry-Age 45 дн.', multCost: 1.18, quality: 23, icon: '🥩', minLvl: 4 },
+      { id: 'confit', name: 'Медленное томление конфи', multCost: 1.1, quality: 17, icon: '🍲', minLvl: 5 },
+      { id: 'molecular', name: 'Текстуры высокой кухни', multCost: 1.22, quality: 27, icon: '✨', minLvl: 7 }
+    ];
+
+    const CANDIDATES_POOL = [
+      { id: 'c1', name: 'Артём Волков', role: 'Су-шеф', skill: 82, speed: 1.25, salary: 4200, trait: 'Держит жёсткий тайминг на раздаче Expo', avatar: '👨‍🍳' },
+      { id: 'c2', name: 'Елена Морозова', role: 'Шеф-кондитер', skill: 88, speed: 1.15, salary: 3900, trait: 'Гений десертов и слоёного теста', avatar: '👩‍🍳' },
+      { id: 'c3', name: 'Давид Ким', role: 'Повар горячего цеха', skill: 75, speed: 1.3, salary: 3200, trait: 'Безупречно чувствует прожарку Medium Rare', avatar: '🧑‍🍳' },
+      { id: 'c4', name: 'София Романова', role: 'Сомелье / Бар-менеджер', skill: 84, speed: 1.1, salary: 3600, trait: 'Увеличивает средний чек на +18%', avatar: '🍷' },
+      { id: 'c5', name: 'Марк Лебедев', role: 'Заготовщик / Мясник', skill: 72, speed: 1.2, salary: 2700, trait: 'Снижает списания продуктов и поддерживает ХАССП', avatar: '🔪' },
+      { id: 'c6', name: 'Виктория Белова', role: 'Управляющий залом', skill: 86, speed: 1.2, salary: 3800, trait: 'Сглаживает конфликты и повышает чаевые', avatar: '📋' }
+    ];
+
+    const CONTRACTS_POOL = [
+      {
+        id: 'b2b_1',
+        type: 'B2B-Консалтинг',
+        title: 'Постановка меню для бутик-отеля «Riviera»',
+        desc: 'Разработайте концепцию завтраков и ужинов. Требуется минимум 5 авторских блюд в меню.',
+        reqLevel: 1,
+        reqMenuCount: 5,
+        reqRating: 4.2,
+        rewardMoney: 140000,
+        rewardXp: 120,
+        icon: '🏨'
+      },
+      {
+        id: 'catering_1',
+        type: 'VIP-Кейтеринг',
+        title: 'Закрытый гала-ужин на 60 персон',
+        desc: 'Организация выездного фуршета в галерее современного искусства.',
+        reqLevel: 2,
+        reqMenuCount: 6,
+        reqRating: 4.35,
+        rewardMoney: 220000,
+        rewardXp: 180,
+        icon: '🥂'
+      },
+      {
+        id: 'duel_1',
+        type: 'Кулинарная дуэль',
+        title: 'Баттл в прямом эфире против Шефа Марко',
+        desc: 'Докажите превосходство авторской кухни Encael перед телекамерами!',
+        reqLevel: 3,
+        reqMenuCount: 7,
+        reqRating: 4.5,
+        rewardMoney: 310000,
+        rewardXp: 260,
+        icon: '⚔️'
+      },
+      {
+        id: 'fest_1',
+        type: 'Гастрофестиваль',
+        title: 'Хедлайнер «Chef’s Table Eurasia»',
+        desc: 'Представьте флагманский сет от бренда ENCAEL на главном гастрофестивале года.',
+        reqLevel: 5,
+        reqMenuCount: 9,
+        reqRating: 4.7,
+        rewardMoney: 550000,
+        rewardXp: 420,
+        icon: '🏆'
+      },
+      {
+        id: 'b2b_2',
+        type: 'Франшиза и запуск',
+        title: 'Запуск корнера ENCAEL в гастромаркете',
+        desc: 'Полная технологическая карта, обучение команды и контроль качества.',
+        reqLevel: 7,
+        reqMenuCount: 12,
+        reqRating: 4.85,
+        rewardMoney: 950000,
+        rewardXp: 650,
+        icon: '🚀'
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 5. ОСНОВНОЙ ИГРОВОЙ ДВИЖОК И СОСТОЯНИЕ
+     * =========================================================================
+     */
+    const Game = {
+      STORAGE_KEY: 'encael_brand_chef_save_v2',
+      speed: 1,
+      lastTimestamp: 0,
+      simAccumulator: 0,
+      _speedBeforeHide: 0,
+
+      state: null,
+
+      getInitialState() {
+        return {
+          day: 1,
+          minuteOfDay: 12 * 60,
+          money: 450000,
+          energy: 100,
+          hygiene: 96,
+          level: 1,
+          xp: 0,
+          activeProjectId: 'bistro',
+          menuFilter: 'all',
+          seasonTrend: {
+            category: 'hot',
+            ingredientId: 'truffle',
+            daysLeft: 3
+          },
+          projects: {
+            bistro: {
+              id: 'bistro',
+              name: 'Encael Bistro',
+              concept: 'Авторское городское бистро',
+              unlocked: true,
+              requiredLevel: 1,
+              unlockCost: 0,
+              rating: 4.25,
+              stars: 0,
+              seats: 6,
+              kitchenLevel: 1,
+              hallLevel: 1,
+              rentPerDay: 9000,
+              icon: '🍷',
+              description: 'Уютное бистро с открытой кухней, честным продуктом и авторскими соусами.'
+            },
+            pastalab: {
+              id: 'pastalab',
+              name: 'Pasta & Bar Lab',
+              concept: 'Электро-кухня и ремесленная паста',
+              unlocked: false,
+              requiredLevel: 2,
+              unlockCost: 380000,
+              rating: 4.0,
+              stars: 0,
+              seats: 8,
+              kitchenLevel: 1,
+              hallLevel: 1,
+              rentPerDay: 14000,
+              icon: '🍝',
+              description: 'Современная кухня без газа: свежая паста ручной раскатки и авторские безалкогольные эликсиры.'
+            },
+            firesmoke: {
+              id: 'firesmoke',
+              name: 'Encael Fire & Smoke',
+              concept: 'Мясной гастробар на открытом огне',
+              unlocked: false,
+              requiredLevel: 4,
+              unlockCost: 750000,
+              rating: 4.0,
+              stars: 0,
+              seats: 9,
+              kitchenLevel: 1,
+              hallLevel: 1,
+              rentPerDay: 21000,
+              icon: '🔥',
+              description: 'Хоспер, камера сухого вызревания отрубов, копчение на ольхе и винная карта.'
+            },
+            bakery: {
+              id: 'bakery',
+              name: 'Encael Bakery & Pastry',
+              concept: 'Ремесленная пекарня и кондитерская',
+              unlocked: false,
+              requiredLevel: 6,
+              unlockCost: 1150000,
+              rating: 4.0,
+              stars: 0,
+              seats: 10,
+              kitchenLevel: 1,
+              hallLevel: 1,
+              rentPerDay: 25000,
+              icon: '🥐',
+              description: 'Хлеб на закваске, круассаны, баскские чизкейки и десертные сеты.'
+            },
+            atelier: {
+              id: 'atelier',
+              name: 'Atelier Encael',
+              concept: 'Высокая кухня (Fine Dining)',
+              unlocked: false,
+              requiredLevel: 8,
+              unlockCost: 2200000,
+              rating: 4.0,
+              stars: 0,
+              seats: 8,
+              kitchenLevel: 1,
+              hallLevel: 1,
+              rentPerDay: 42000,
+              icon: '✨',
+              description: 'Флагманский ресторан высокой кухни с дегустационными сетами и прицелом на мировые звёзды.'
+            }
+          },
+          // НЕОГРАНИЧЕННЫЙ МАССИВ БЛЮД В МЕНЮ
+          menu: [
+            {
+              id: 'd1',
+              name: 'Стейк Рибай с трюфельным жу',
+              category: 'hot',
+              ingredients: ['ribeye', 'truffle'],
+              technique: 'grill',
+              cost: 490,
+              price: 1850,
+              quality: 74,
+              popularity: 86,
+              active: true,
+              soldCount: 14
+            },
+            {
+              id: 'd2',
+              name: 'Буррата с розовыми томатами и юдзу',
+              category: 'starter',
+              ingredients: ['burrata', 'tomato_uzb', 'yuzu'],
+              technique: 'ferment',
+              cost: 290,
+              price: 980,
+              quality: 68,
+              popularity: 80,
+              active: true,
+              soldCount: 19
+            },
+            {
+              id: 'd3',
+              name: 'Крем-суп из белых грибов со сливками',
+              category: 'soup',
+              ingredients: ['porcini', 'cream_cheese'],
+              technique: 'confit',
+              cost: 240,
+              price: 820,
+              quality: 66,
+              popularity: 76,
+              active: true,
+              soldCount: 11
+            },
+            {
+              id: 'd4',
+              name: 'Лосось Су-вид 62°C с эмульсией юдзу',
+              category: 'hot',
+              ingredients: ['salmon', 'yuzu'],
+              technique: 'sousvide',
+              cost: 390,
+              price: 1490,
+              quality: 72,
+              popularity: 82,
+              active: true,
+              soldCount: 16
+            }
+          ],
+          staff: [
+            {
+              id: 's1',
+              name: 'Максим Громов',
+              role: 'Су-шеф',
+              skill: 74,
+              speed: 1.15,
+              morale: 84,
+              fatigue: 15,
+              salary: 3500,
+              avatar: '👨‍🍳',
+              trait: 'Надёжный правый фланг на раздаче'
+            },
+            {
+              id: 's2',
+              name: 'Алина Соколова',
+              role: 'Повар холодного цеха',
+              skill: 70,
+              speed: 1.1,
+              morale: 88,
+              fatigue: 12,
+              salary: 2800,
+              avatar: '👩‍🍳',
+              trait: 'Идеальная нарезка крудо и сборка закусок'
+            }
+          ],
+          candidates: [...CANDIDATES_POOL],
+          completedContracts: [],
+          reviews: [
+            {
+              id: 'r1',
+              author: 'Игорь К., постоянный гость',
+              isCritic: false,
+              rating: 4.6,
+              text: 'Шеф Encael лично вышел в зал уточнить прожарку рибая — сервис на высоте!',
+              day: 1
+            }
+          ],
+          todayStats: {
+            revenue: 0,
+            expenses: 0,
+            guestsServed: 0,
+            tips: 0,
+            xpEarned: 0
+          },
+          activeEvent: null,
+          pendingVipOrder: null
+        };
+      },
+
+      init() {
+        TelegramBridge.init();
+        MobileBridge.setupPWA();
+
+        document.getElementById('startAvatarContainer').innerHTML = getEncaelAvatarSVG('confident');
+        document.getElementById('hudAvatar').innerHTML = getEncaelAvatarSVG('confident');
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden && !document.getElementById('gameContainer').classList.contains('hidden')) {
+            this.saveGame();
+            if (this.speed > 0) {
+              this._speedBeforeHide = this.speed;
+              this.setSpeed(0);
+              UI.addLog('⏸️ Игра поставлена на паузу и сохранена.');
+            }
+          } else if (!document.hidden && this._speedBeforeHide && !document.getElementById('gameContainer').classList.contains('hidden')) {
+            this.setSpeed(this._speedBeforeHide);
+            this._speedBeforeHide = 0;
+          }
+        });
+
+        const saved = localStorage.getItem(this.STORAGE_KEY);
+        if (saved) {
+          try {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.day) {
+              const btn = document.getElementById('btnContinueCareer');
+              btn.classList.remove('hidden');
+              document.getElementById('savedDayLabel').textContent = `День ${parsed.day} • Ур. ${parsed.level || 1}`;
+            }
+          } catch (e) {}
+        }
+
+        SimCanvas.init();
+      },
+
+      startNewGame() {
+        Sound.init();
+        Sound.success();
+        this.state = this.getInitialState();
+        this.launchGameUI();
+        UI.addLog('🔥 Добро пожаловать на смену, Бренд-шеф Encael! Создавайте неограниченное количество авторских блюд в R&D.');
+      },
+
+      continueSavedGame() {
+        Sound.init();
+        Sound.success();
+        try {
+          const parsed = JSON.parse(localStorage.getItem(this.STORAGE_KEY));
+          const fresh = this.getInitialState();
+          this.state = {
+            ...fresh,
+            ...parsed,
+            projects: { ...fresh.projects, ...(parsed.projects || {}) },
+            seasonTrend: parsed.seasonTrend || fresh.seasonTrend,
+            completedContracts: parsed.completedContracts || []
+          };
+          this.launchGameUI();
+          UI.addLog(`▶ Карьера загружена: День ${this.state.day}, Уровень ${this.state.level}.`);
+        } catch (e) {
+          this.startNewGame();
+        }
+      },
+
+      launchGameUI() {
+        document.getElementById('startScreen').classList.add('hidden');
+        document.getElementById('gameContainer').classList.remove('hidden');
+        SimCanvas.resize();
+        SimCanvas.resetEntities();
+        UI.refreshProjectSelector();
+        UI.updateHUD();
+        UI.renderTabContent();
+        this.setSpeed(1);
+        requestAnimationFrame((ts) => this.loop(ts));
+      },
+
+      saveGame() {
+        if (!this.state) return;
+        try {
+          localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.state));
+        } catch (e) {}
+      },
+
+      resetSave() {
+        localStorage.removeItem(this.STORAGE_KEY);
+        UI.toast('Сохранение удалено. Перезапуск...');
+        setTimeout(() => location.reload(), 600);
+      },
+
+      getActiveProject() {
+        return this.state.projects[this.state.activeProjectId];
+      },
+
+      getLevelInfo() {
+        return CAREER_LEVELS.find(l => l.level === this.state.level) || CAREER_LEVELS[CAREER_LEVELS.length - 1];
+      },
+
+      addXP(amount, reason = '') {
+        const s = this.state;
+        s.xp += amount;
+        s.todayStats.xpEarned += amount;
+        if (reason) UI.addLog(`✨ +${amount} XP (${reason})`);
+
+        let info = this.getLevelInfo();
+        while (s.level < CAREER_LEVELS.length && s.xp >= info.xpNeeded) {
+          s.xp -= info.xpNeeded;
+          s.level++;
+          info = this.getLevelInfo();
+          Sound.levelUp();
+          TelegramBridge.haptic('success');
+          UI.addLog(`🎖️ НОВЫЙ УРОВЕНЬ ${s.level}: ${info.title}! ${info.perk}`);
+          UI.toast(`🎖️ Уровень ${s.level}: ${info.title}!`);
+        }
+        UI.updateHUD();
+      },
+
+      setSpeed(spd) {
+        this.speed = spd;
+        document.querySelectorAll('.speed-btn').forEach(b => {
+          b.classList.remove('bg-amber-600', 'text-white');
+        });
+        const activeBtn = document.getElementById(`spd${spd}`);
+        if (activeBtn) activeBtn.classList.add('bg-amber-600', 'text-white');
+      },
+
+      formatMoney(num) {
+        return Math.round(num).toLocaleString('ru-RU') + ' ₽';
+      },
+
+      loop(timestamp) {
+        if (!this.lastTimestamp) this.lastTimestamp = timestamp;
+        const dt = Math.min(0.1, (timestamp - this.lastTimestamp) / 1000);
+        this.lastTimestamp = timestamp;
+
+        if (this.speed > 0 && this.state) {
+          const scaledDt = dt * this.speed;
+          this.simAccumulator += scaledDt;
+          SimCanvas.update(scaledDt);
+
+          if (this.simAccumulator >= 0.45) {
+            this.simAccumulator = 0;
+            this.tickSimulation();
+          }
+        }
+
+        SimCanvas.render();
+        requestAnimationFrame((ts) => this.loop(ts));
+      },
+
+      tickSimulation() {
+        const s = this.state;
+        const proj = this.getActiveProject();
+
+        s.minuteOfDay += 2;
+        s.energy = Math.max(0, s.energy - 0.14);
+        s.hygiene = Math.max(45, s.hygiene - 0.08);
+
+        s.staff.forEach(st => {
+          st.fatigue = Math.min(100, st.fatigue + 0.16);
+          if (st.fatigue > 82) {
+            st.morale = Math.max(20, st.morale - 0.35);
+          }
+        });
+
+        const activeMenu = s.menu.filter(d => d.active);
+        const menuVarietyBonus = Math.min(0.25, activeMenu.length * 0.015);
+        const levelVipBonus = s.level >= 7 ? 1.25 : 1.0;
+        const hallBonus = 1 + (proj.hallLevel - 1) * 0.12;
+        const spawnChance = Math.min(0.75, (0.24 + (proj.rating - 3.5) * 0.14 + menuVarietyBonus) * levelVipBonus * hallBonus);
+
+        if (SimCanvas.guests.length < proj.seats && Math.random() < spawnChance && activeMenu.length > 0) {
+          const isCritic = !s.activeEvent && proj.rating >= 4.25 && Math.random() < 0.055;
+          SimCanvas.spawnGuest(isCritic);
+          if (isCritic) {
+            Sound.alert();
+            this.triggerUrgentEvent({
+              type: 'critic',
+              icon: '🧐',
+              title: 'В зале гастрономический критик!',
+              desc: 'Критик заказал авторскую подачу. Проведите идеальный контроль на раздаче Expo!',
+              actionLabel: 'Встать на Expo'
+            });
+            UI.addLog('🧐 ВНИМАНИЕ: В зал вошёл гастрономический критик! Следите за раздачей.');
+          }
+        }
+
+        // Случайные живые события смены
+        if (!s.activeEvent && Math.random() < 0.022) {
+          this.triggerRandomShiftEvent();
+        }
+
+        if (s.minuteOfDay >= 23 * 60) {
+          this.endDay();
+          return;
+        }
+
+        UI.updateHUD();
+      },
+
+      triggerRandomShiftEvent() {
+        const events = [
+          {
+            type: 'haccp_check',
+            icon: '📋',
+            title: 'Внезапная проверка СЭС / ХАССП!',
+            desc: `Текущая чистота кухни: ${Math.round(this.state.hygiene)}%. Проведите экспресс-аудит или заплатите за лабораторные тесты.`,
+            actionLabel: 'Пройти проверку'
+          },
+          {
+            type: 'blogger',
+            icon: '📸',
+            title: 'Фуд-блогеры снимают обзор!',
+            desc: 'Популярный гастроканал снимает подачу блюд Encael. Выйдите в зал поприветствовать гостей!',
+            actionLabel: 'Выйти в зал'
+          },
+          {
+            type: 'equip',
+            icon: '⚡',
+            title: 'Сбой пароконвектомата!',
+            desc: 'На горячем цеху упала температура. Нужен срочный вызов техника или ручной контроль.',
+            actionLabel: 'Решить проблему'
+          }
+        ];
+        const ev = events[Math.floor(Math.random() * events.length)];
+        Sound.alert();
+        this.triggerUrgentEvent(ev);
+        UI.addLog(`${ev.icon} ${ev.title}`);
+      },
+
+      triggerUrgentEvent(ev) {
+        this.state.activeEvent = ev;
+        const banner = document.getElementById('urgentBanner');
+        banner.classList.add('border-amber-400', 'bg-amber-950/30');
+        document.getElementById('urgentIcon').textContent = ev.icon;
+        document.getElementById('urgentTitle').textContent = ev.title;
+        document.getElementById('urgentDesc').textContent = ev.desc;
+        const btn = document.getElementById('urgentActionBtn');
+        btn.textContent = ev.actionLabel || 'Решить';
+        btn.classList.remove('hidden');
+      },
+
+      clearUrgentEvent() {
+        this.state.activeEvent = null;
+        const banner = document.getElementById('urgentBanner');
+        banner.classList.remove('border-amber-400', 'bg-amber-950/30');
+        document.getElementById('urgentIcon').textContent = '✨';
+        document.getElementById('urgentTitle').textContent = 'Смена идёт по плану';
+        document.getElementById('urgentDesc').textContent = 'Следите за чистотой ХАССП, раздачей и отзывами гостей.';
+        document.getElementById('urgentActionBtn').classList.add('hidden');
+      },
+
+      chefAction(actionType) {
+        Sound.click();
+        const s = this.state;
+        const proj = this.getActiveProject();
+
+        if (actionType === 'espresso') {
+          if (s.money < 350) return UI.toast('Недостаточно средств на спешелти эспрессо!');
+          s.money -= 350;
+          s.todayStats.expenses += 350;
+          s.energy = Math.min(100, s.energy + 35);
+          SimCanvas.moveChefTo('bar');
+          UI.addLog('☕ Шеф Encael выпил двойной эспрессо (+35% энергии).');
+          UI.updateHUD();
+          return;
+        }
+
+        const energyCost = actionType === 'briefing' ? 15 : 10;
+        if (s.energy < energyCost) {
+          UI.toast('Шеф устал! Выпейте двойной эспрессо ☕');
+          return;
+        }
+
+        s.energy -= energyCost;
+
+        if (actionType === 'briefing') {
+          SimCanvas.moveChefTo('pass');
+          s.staff.forEach(st => {
+            st.morale = Math.min(100, st.morale + 14);
+            st.fatigue = Math.max(0, st.fatigue - 8);
+          });
+          this.addXP(15, 'пятиминутка команды');
+          UI.addLog('🗣️ Бренд-шеф провёл мотивирующую пятиминутку: мораль команды выросла!');
+          UI.toast('Мораль команды +14%!');
+        } else if (actionType === 'expo') {
+          SimCanvas.moveChefTo('pass');
+          if (s.pendingVipOrder) {
+            MiniGame.openExpoChallenge();
+          } else {
+            proj.rating = Math.min(5.0, proj.rating + 0.02);
+            this.addXP(12, 'контроль раздачи Expo');
+            UI.addLog('🔥 Шеф Encael лично проверил температуру и подачу на раздаче Expo.');
+            UI.toast('Качество раздачи повышено!');
+          }
+        } else if (actionType === 'guests') {
+          SimCanvas.moveChefTo('hall');
+          const tipBonus = Math.round(1400 + proj.rating * 480 + s.level * 150);
+          s.money += tipBonus;
+          s.todayStats.tips += tipBonus;
+          proj.rating = Math.min(5.0, proj.rating + 0.03);
+          this.addXP(15, 'общение с гостями');
+          Sound.coin();
+          UI.addLog(`🥂 Шеф Encael вышел в зал к гостям: +${this.formatMoney(tipBonus)} чаевых и рост лояльности!`);
+          if (s.activeEvent?.type === 'blogger') {
+            this.addXP(45, 'интервью фуд-блогерам');
+            proj.rating = Math.min(5.0, proj.rating + 0.06);
+            this.clearUrgentEvent();
+            UI.toast('📸 Блогеры в восторге от шефа Encael! +0.06★');
+          }
+        } else if (actionType === 'haccp') {
+          SimCanvas.moveChefTo('kitchen');
+          s.hygiene = Math.min(100, s.hygiene + 18);
+          this.addXP(12, 'аудит ХАССП');
+          UI.addLog(`🧼 Проведён санитарный аудит ХАССП: чистота кухни ${Math.round(s.hygiene)}%.`);
+          UI.toast(`Чистота ХАССП: ${Math.round(s.hygiene)}%`);
+        }
+
+        UI.updateHUD();
+        if (UI.currentTab === 'staff') UI.renderTabContent();
+      },
+
+      onOrderCompleted(guest, dish) {
+        const s = this.state;
+        const proj = this.getActiveProject();
+        const isTrend = dish.category === s.seasonTrend.category || dish.ingredients.includes(s.seasonTrend.ingredientId);
+
+        let rev = dish.price;
+        if (isTrend) rev = Math.round(rev * 1.35);
+        if (s.level >= 9) rev = Math.round(rev * 1.2);
+
+        const cost = dish.cost;
+        const sommelierBonus = s.staff.some(st => st.role.includes('Сомелье')) ? 1.18 : 1.0;
+        const finalRev = Math.round(rev * sommelierBonus);
+
+        s.money += finalRev;
+        s.todayStats.revenue += finalRev;
+        s.todayStats.expenses += cost;
+        s.todayStats.guestsServed += 1;
+        dish.soldCount = (dish.soldCount || 0) + 1;
+
+        this.addXP(isTrend ? 14 : 9);
+        Sound.coin();
+
+        if (guest.isCritic) {
+          const criticScore = Number(Math.min(5.0, Math.max(3.6, (dish.quality / 20) + (s.hygiene / 100) * 0.8 + 0.4)).toFixed(1));
+          proj.rating = Number(Math.min(5.0, Math.max(1.0, proj.rating + (criticScore - 4.2) * 0.14)).toFixed(2));
+          if (proj.rating >= 4.9 && proj.stars < 3) {
+            proj.stars++;
+            UI.toast(`🌟 Ресторан ${proj.name} получил звезду гастрономического гида!`);
+          }
+          s.reviews.unshift({
+            id: 'rev_' + Date.now(),
+            author: 'Александр В., гастрокритик',
+            isCritic: true,
+            rating: criticScore,
+            text: `Пробовал «${dish.name}» в ${proj.name}. ${criticScore >= 4.5 ? 'Безупречный баланс вкуса, чистота подачи и почерк бренд-шефа Encael!' : 'Достойная техника, но стоит усилить акцент соуса.'}`,
+            day: s.day
+          });
+          this.addXP(60, 'оценка гастрокритика');
+          document.getElementById('reviewAlertDot').classList.remove('hidden');
+          if (s.activeEvent?.type === 'critic') this.clearUrgentEvent();
+          UI.addLog(`📰 Вышла рецензия критика: ${criticScore}★ за «${dish.name}»!`);
+        } else if (Math.random() < 0.28) {
+          const guestNames = ['Анна М.', 'Дмитрий П.', 'Карина Л.', 'Руслан Т.', 'Ольга С.', 'Тимур К.'];
+          const gScore = Number(Math.min(5.0, 4.1 + (dish.quality / 100) * 0.9).toFixed(1));
+          s.reviews.unshift({
+            id: 'rev_' + Date.now(),
+            author: guestNames[Math.floor(Math.random() * guestNames.length)],
+            isCritic: false,
+            rating: gScore,
+            text: isTrend
+              ? `«${dish.name}» — абсолютный хит сезона! Обязательно вернёмся с друзьями.`
+              : `Очень вкусно: «${dish.name}» подали быстро и с душой.`,
+            day: s.day
+          });
+          if (s.reviews.length > 40) s.reviews.pop();
+        }
+      },
+
+      endDay() {
+        this.setSpeed(0);
+        const s = this.state;
+        const proj = this.getActiveProject();
+        const salaries = s.staff.reduce((acc, st) => acc + st.salary, 0);
+        const totalRent = Object.values(s.projects).filter(p => p.unlocked).reduce((acc, p) => acc + p.rentPerDay, 0);
+        const netProfit = s.todayStats.revenue + s.todayStats.tips - s.todayStats.expenses - salaries - totalRent;
+
+        s.money += (s.todayStats.tips - salaries - totalRent);
+        this.addXP(40, 'завершение смены');
+        this.saveGame();
+
+        document.getElementById('sumTitle').textContent = `Итоги Дня ${s.day}`;
+        document.getElementById('sumSubtitle').textContent = `Уровень ${s.level}: ${this.getLevelInfo().title} • ${proj.name}`;
+        document.getElementById('sumBody').innerHTML = `
+          <div class="flex justify-between"><span class="text-[#B8A99A]">Обслужено гостей:</span><span class="font-bold text-cream">${s.todayStats.guestsServed} чел.</span></div>
+          <div class="flex justify-between"><span class="text-[#B8A99A]">Выручка кухни:</span><span class="font-bold text-emerald-400">+${this.formatMoney(s.todayStats.revenue)}</span></div>
+          <div class="flex justify-between"><span class="text-[#B8A99A]">Чаевые зала:</span><span class="font-bold text-amber-300">+${this.formatMoney(s.todayStats.tips)}</span></div>
+          <div class="flex justify-between"><span class="text-[#B8A99A]">Закупка продуктов (фудкост):</span><span class="font-bold text-rose-400">-${this.formatMoney(s.todayStats.expenses)}</span></div>
+          <div class="flex justify-between"><span class="text-[#B8A99A]">ФОТ команды и аренда сети:</span><span class="font-bold text-rose-400">-${this.formatMoney(salaries + totalRent)}</span></div>
+          <div class="border-t border-white/10 pt-2 mt-2 flex justify-between text-base">
+            <span class="font-bold text-cream">Чистая прибыль дня:</span>
+            <span class="font-extrabold ${netProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${netProfit >= 0 ? '+' : ''}${this.formatMoney(netProfit)}</span>
+          </div>
+          <div class="flex justify-between text-xs pt-1 text-amber-300">
+            <span>Получено опыта за смену:</span>
+            <span class="font-bold">+${s.todayStats.xpEarned} XP</span>
+          </div>
+        `;
+        document.getElementById('summaryModal').classList.remove('hidden');
+      },
+
+      startNextDay() {
+        Sound.click();
+        const s = this.state;
+        s.day += 1;
+        s.minuteOfDay = 12 * 60;
+        s.energy = 100;
+        s.hygiene = Math.min(100, s.hygiene + 12);
+        s.todayStats = { revenue: 0, expenses: 0, guestsServed: 0, tips: 0, xpEarned: 0 };
+
+        // Смена сезонного тренда каждые 3 дня
+        s.seasonTrend.daysLeft -= 1;
+        if (s.seasonTrend.daysLeft <= 0) {
+          const cat = DISH_CATEGORIES[Math.floor(Math.random() * DISH_CATEGORIES.length)];
+          const unlockedIngs = INGREDIENTS_DB.filter(i => i.minLvl <= s.level);
+          const ing = unlockedIngs[Math.floor(Math.random() * unlockedIngs.length)];
+          s.seasonTrend = {
+            category: cat.id,
+            ingredientId: ing.id,
+            daysLeft: 3
+          };
+          UI.addLog(`📈 Новый тренд сезона: категория «${cat.name}» и продукт «${ing.name}» (+35% к выручке)!`);
+        }
+
+        s.staff.forEach(st => {
+          st.fatigue = Math.max(0, st.fatigue - 38);
+          st.morale = Math.min(100, st.morale + 5);
+        });
+        this.clearUrgentEvent();
+        SimCanvas.resetEntities();
+        document.getElementById('summaryModal').classList.add('hidden');
+        this.saveGame();
+        UI.updateHUD();
+        UI.renderTabContent();
+        this.setSpeed(1);
+        UI.addLog(`☀️ Начался День ${s.day}. Все станции прогреты, заготовки готовы!`);
+      },
+
+      switchProject(projectId) {
+        const proj = this.state.projects[projectId];
+        if (!proj || !proj.unlocked) return;
+        Sound.click();
+        this.state.activeProjectId = projectId;
+        SimCanvas.resetEntities();
+        UI.refreshProjectSelector();
+        UI.updateHUD();
+        UI.renderTabContent();
+        UI.addLog(`🏛️ Бренд-шеф Encael прибыл в проект «${proj.name}».`);
+      },
+
+      unlockProject(projectId) {
+        const s = this.state;
+        const proj = s.projects[projectId];
+        if (!proj || proj.unlocked) return;
+        if (s.level < proj.requiredLevel) {
+          return UI.toast(`Нужен ${proj.requiredLevel} уровень Бренд-шефа!`);
+        }
+        if (s.money < proj.unlockCost) {
+          return UI.toast(`Не хватает бюджета (${this.formatMoney(proj.unlockCost)})`);
+        }
+        s.money -= proj.unlockCost;
+        proj.unlocked = true;
+        this.addXP(150, `открытие ${proj.name}`);
+        Sound.success();
+        this.switchProject(projectId);
+        UI.toast(`🎉 Открыт новый проект: ${proj.name}!`);
+      },
+
+      upgradeProject(projectId, type) {
+        const s = this.state;
+        const proj = s.projects[projectId];
+        if (!proj || !proj.unlocked) return;
+        const currentLvl = type === 'kitchen' ? proj.kitchenLevel : proj.hallLevel;
+        const cost = currentLvl * 95000;
+        if (s.money < cost) return UI.toast(`Нужно ${this.formatMoney(cost)}`);
+        s.money -= cost;
+        if (type === 'kitchen') {
+          proj.kitchenLevel += 1;
+          UI.toast(`🔥 Оборудование кухни улучшено до Ур.${proj.kitchenLevel}!`);
+        } else {
+          proj.hallLevel += 1;
+          proj.seats += 2;
+          UI.toast(`🪑 Зал расширен до ${proj.seats} мест (Ур.${proj.hallLevel})!`);
+        }
+        this.addXP(45, 'модернизация ресторана');
+        Sound.success();
+        UI.updateHUD();
+        UI.renderTabContent();
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 6. ЖИВАЯ 2D CANVAS-СИМУЛЯЦИЯ КУХНИ И ЗАЛА
+     * =========================================================================
+     */
+    const SimCanvas = {
+      canvas: null,
+      ctx: null,
+      width: 600,
+      height: 360,
+      chef: { x: 240, y: 155, targetX: 240, targetY: 155, zone: 'pass', bob: 0 },
+      guests: [],
+      particles: [],
+      tables: [],
+
+      init() {
+        this.canvas = document.getElementById('simCanvas');
+        this.ctx = this.canvas.getContext('2d');
+        window.addEventListener('resize', () => this.resize());
+
+        this.canvas.addEventListener('pointerdown', (e) => {
+          const rect = this.canvas.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          this.handleCanvasTap(x, y);
+        });
+      },
+
+      resize() {
+        if (!this.canvas) return;
+        const parent = this.canvas.parentElement;
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        this.width = parent.clientWidth;
+        this.height = parent.clientHeight;
+        this.canvas.width = Math.floor(this.width * dpr);
+        this.canvas.height = Math.floor(this.height * dpr);
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        this.buildTablesLayout();
+      },
+
+      buildTablesLayout() {
+        const seats = Game.state ? Game.getActiveProject().seats : 6;
+        const count = Math.min(10, Math.max(4, seats));
+        this.tables = [];
+        const startX = this.width * 0.56;
+        const areaW = this.width * 0.40;
+        const cols = count > 6 ? 3 : 2;
+        const rows = Math.ceil(count / cols);
+
+        for (let i = 0; i < count; i++) {
+          const r = Math.floor(i / cols);
+          const c = i % cols;
+          this.tables.push({
+            id: i,
+            x: startX + (areaW / (cols + 1)) * (c + 1),
+            y: 58 + ((this.height - 95) / (rows + 0.5)) * (r + 0.5),
+            occupiedBy: null
+          });
+        }
+      },
+
+      resetEntities() {
+        this.guests = [];
+        this.particles = [];
+        this.buildTablesLayout();
+        this.chef.x = this.width * 0.42;
+        this.chef.y = this.height * 0.5;
+        this.chef.targetX = this.chef.x;
+        this.chef.targetY = this.chef.y;
+      },
+
+      moveChefTo(zone) {
+        this.chef.zone = zone;
+        if (zone === 'kitchen') {
+          this.chef.targetX = this.width * 0.2;
+          this.chef.targetY = this.height * 0.45;
+        } else if (zone === 'pass') {
+          this.chef.targetX = this.width * 0.43;
+          this.chef.targetY = this.height * 0.5;
+        } else if (zone === 'hall') {
+          this.chef.targetX = this.width * 0.68;
+          this.chef.targetY = this.height * 0.52;
+        } else if (zone === 'bar') {
+          this.chef.targetX = this.width * 0.22;
+          this.chef.targetY = this.height * 0.78;
+        }
+      },
+
+      handleCanvasTap(x, y) {
+        Sound.click();
+        this.chef.targetX = Math.max(30, Math.min(this.width - 30, x));
+        this.chef.targetY = Math.max(35, Math.min(this.height - 35, y));
+
+        if (x < this.width * 0.36) {
+          this.chef.zone = 'kitchen';
+          UI.addLog('👨‍🍳 Шеф Encael проверяет горячий цех и заготовки.');
+        } else if (x < this.width * 0.50) {
+          this.chef.zone = 'pass';
+          if (Game.state?.pendingVipOrder) MiniGame.openExpoChallenge();
+          else UI.addLog('🔔 Шеф Encael встал на раздачу (Expo Pass).');
+        } else {
+          this.chef.zone = 'hall';
+          UI.addLog('🥂 Шеф Encael вышел в зал поприветствовать гостей.');
+        }
+      },
+
+      spawnGuest(isCritic = false) {
+        const freeTable = this.tables.find(t => !t.occupiedBy);
+        if (!freeTable) return;
+        const activeMenu = Game.state.menu.filter(d => d.active);
+        if (activeMenu.length === 0) return;
+
+        // Предпочтение трендовым и популярным блюдам
+        const trendCat = Game.state.seasonTrend.category;
+        const weighted = [];
+        activeMenu.forEach(d => {
+          weighted.push(d);
+          if (d.category === trendCat) weighted.push(d);
+        });
+        const chosenDish = weighted[Math.floor(Math.random() * weighted.length)];
+
+        const guest = {
+          id: 'g_' + Date.now() + Math.random(),
+          x: this.width - 20,
+          y: this.height * 0.5,
+          table: freeTable,
+          state: 'walking_in',
+          progress: 0,
+          dish: chosenDish,
+          isCritic,
+          color: isCritic ? '#F59E0B' : ['#38BDF8', '#A78BFA', '#34D399', '#FB7185', '#FBBF24'][Math.floor(Math.random() * 5)]
+        };
+        freeTable.occupiedBy = guest.id;
+        this.guests.push(guest);
+
+        if ((isCritic || Math.random() < 0.25) && !Game.state.pendingVipOrder) {
+          Game.state.pendingVipOrder = { guestId: guest.id, dish: chosenDish, isCritic };
+          document.getElementById('activeOrderBadge').classList.remove('hidden');
+        }
+      },
+
+      update(dt) {
+        // Движение шефа Encael
+        const dx = this.chef.targetX - this.chef.x;
+        const dy = this.chef.targetY - this.chef.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 2) {
+          this.chef.x += (dx / dist) * 145 * dt;
+          this.chef.y += (dy / dist) * 145 * dt;
+          this.chef.bob += dt * 14;
+        } else {
+          this.chef.bob = 0;
+        }
+
+        // Дым и пар на кухне
+        if (Math.random() < 0.35) {
+          this.particles.push({
+            x: this.width * 0.14 + Math.random() * 40,
+            y: this.height * 0.28,
+            vy: -18 - Math.random() * 14,
+            alpha: 0.45,
+            r: 4 + Math.random() * 5
+          });
+        }
+        this.particles.forEach(p => {
+          p.y += p.vy * dt;
+          p.alpha -= 0.28 * dt;
+        });
+        this.particles = this.particles.filter(p => p.alpha > 0);
+
+        // Скорость готовки зависит от команды и уровня кухни
+        const proj = Game.getActiveProject();
+        const staffSpeed = Game.state.staff.reduce((acc, st) => acc + st.speed * (st.morale / 100), 0.75);
+        const levelSpeedPerk = Game.state.level >= 5 ? 1.15 : 1.0;
+        const kitchenBonus = 1 + (proj.kitchenLevel - 1) * 0.15;
+        const cookRate = 14 * staffSpeed * levelSpeedPerk * kitchenBonus;
+
+        // Обновление гостей
+        this.guests.forEach(g => {
+          if (g.state === 'walking_in') {
+            const tx = g.table.x - 16;
+            const ty = g.table.y;
+            const d = Math.hypot(tx - g.x, ty - g.y);
+            if (d > 3) {
+              g.x += ((tx - g.x) / d) * 110 * dt;
+              g.y += ((ty - g.y) / d) * 110 * dt;
+            } else {
+              g.state = 'cooking';
+              g.progress = 0;
+            }
+          } else if (g.state === 'cooking') {
+            g.progress += cookRate * dt;
+            if (g.progress >= 100) {
+              g.state = 'eating';
+              g.progress = 0;
+            }
+          } else if (g.state === 'eating') {
+            g.progress += 22 * dt;
+            if (g.progress >= 100) {
+              g.state = 'leaving';
+              g.table.occupiedBy = null;
+              Game.onOrderCompleted(g, g.dish);
+              if (Game.state.pendingVipOrder?.guestId === g.id) {
+                Game.state.pendingVipOrder = null;
+                document.getElementById('activeOrderBadge').classList.add('hidden');
+              }
+            }
+          } else if (g.state === 'leaving') {
+            g.x += 130 * dt;
+          }
+        });
+
+        this.guests = this.guests.filter(g => g.x < this.width + 25);
+      },
+
+      render() {
+        const ctx = this.ctx;
+        if (!ctx) return;
+        const w = this.width;
+        const h = this.height;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Фон: Кухня (слева) и Зал (справа)
+        const kitchenW = w * 0.38;
+        const passW = w * 0.11;
+
+        ctx.fillStyle = '#1B1614';
+        ctx.fillRect(0, 0, kitchenW, h);
+
+        ctx.fillStyle = '#231C18';
+        ctx.fillRect(kitchenW + passW, 0, w - kitchenW - passW, h);
+
+        // Линия раздачи (Expo Pass)
+        ctx.fillStyle = '#3B2B22';
+        ctx.fillRect(kitchenW, 18, passW, h - 36);
+        ctx.strokeStyle = '#D97706';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(kitchenW, 18, passW, h - 36);
+
+        // Подписи зон
+        ctx.fillStyle = 'rgba(253, 248, 240, 0.35)';
+        ctx.font = '700 10px Manrope, sans-serif';
+        ctx.fillText('КУХНЯ / ЦЕХА', 14, 20);
+        ctx.fillText('EXPO', kitchenW + 10, 32);
+        ctx.fillText('ГОСТЕВОЙ ЗАЛ', kitchenW + passW + 14, 20);
+
+        // Станции кухни
+        const stations = [
+          { label: '🔥 Хоспер / Плита', y: 42 },
+          { label: '🌡️ Су-вид / R&D', y: h * 0.44 },
+          { label: '☕ Кофе / Кондитер', y: h * 0.72 }
+        ];
+        stations.forEach(st => {
+          ctx.fillStyle = '#28201C';
+          ctx.beginPath();
+          ctx.roundRect(12, st.y, kitchenW - 24, 46, 10);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(245, 158, 11, 0.22)';
+          ctx.stroke();
+          ctx.fillStyle = '#E5D9CC';
+          ctx.font = '600 11px Manrope, sans-serif';
+          ctx.fillText(st.label, 22, st.y + 27);
+        });
+
+        // Пар над плитой
+        this.particles.forEach(p => {
+          ctx.fillStyle = `rgba(255, 245, 230, ${p.alpha})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Повара команды на кухне
+        if (Game.state) {
+          Game.state.staff.forEach((st, idx) => {
+            const sx = kitchenW - 34;
+            const sy = 64 + idx * 58;
+            if (sy < h - 25) {
+              ctx.fillStyle = '#F59E0B';
+              ctx.beginPath();
+              ctx.arc(sx, sy, 12, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.fillStyle = '#14100E';
+              ctx.font = 'bold 10px Manrope';
+              ctx.fillText(st.name[0], sx - 3.5, sy + 3.5);
+            }
+          });
+        }
+
+        // Столы в зале
+        this.tables.forEach(t => {
+          ctx.fillStyle = t.occupiedBy ? '#3A2C24' : '#2A211C';
+          ctx.beginPath();
+          ctx.arc(t.x, t.y, 17, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = t.occupiedBy ? '#F59E0B' : 'rgba(255,255,255,0.12)';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        });
+
+        // Гости и прогресс блюд
+        this.guests.forEach(g => {
+          ctx.fillStyle = g.color;
+          ctx.beginPath();
+          ctx.arc(g.x, g.y, 10, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (g.isCritic) {
+            ctx.strokeStyle = '#FFF';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.fillStyle = '#FBBF24';
+            ctx.font = 'bold 9px Manrope';
+            ctx.fillText('КРИТИК', g.x - 18, g.y - 14);
+          }
+
+          if (g.state === 'cooking' || g.state === 'eating') {
+            const bw = 28;
+            ctx.fillStyle = '#14100E';
+            ctx.fillRect(g.x - bw / 2, g.y + 13, bw, 4);
+            ctx.fillStyle = g.state === 'cooking' ? '#F59E0B' : '#10B981';
+            ctx.fillRect(g.x - bw / 2, g.y + 13, bw * (g.progress / 100), 4);
+          }
+        });
+
+        // Бренд-шеф Encael (в чёрном кителе с золотой окантовкой)
+        const cy = this.chef.y + Math.sin(this.chef.bob) * 2.5;
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.2)';
+        ctx.beginPath();
+        ctx.arc(this.chef.x, cy, 22, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#121214';
+        ctx.beginPath();
+        ctx.arc(this.chef.x, cy, 14, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#F59E0B';
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#F59E0B';
+        ctx.font = '800 9px Manrope, sans-serif';
+        ctx.fillText('ENCAEL', this.chef.x - 19, cy - 17);
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 7. R&D ЛАБОРАТОРИЯ (БЕЗЛИМИТНОЕ СОЗДАНИЕ АВТОРСКИХ БЛЮД)
+     * =========================================================================
+     */
+    const RnD = {
+      selectedCategory: 'hot',
+      selectedIngredients: ['ribeye', 'truffle'],
+      selectedTechnique: 'grill',
+      customName: '',
+      customPrice: 1890,
+
+      toggleIngredient(id) {
+        Sound.click();
+        const ing = INGREDIENTS_DB.find(i => i.id === id);
+        if (!ing || ing.minLvl > Game.state.level) {
+          return UI.toast(`Откроется на ${ing.minLvl} уровне Бренд-шефа!`);
+        }
+        const idx = this.selectedIngredients.indexOf(id);
+        if (idx >= 0) {
+          if (this.selectedIngredients.length > 1) {
+            this.selectedIngredients.splice(idx, 1);
+          }
+        } else {
+          if (this.selectedIngredients.length >= 4) {
+            this.selectedIngredients.shift();
+          }
+          this.selectedIngredients.push(id);
+        }
+        this.recalcSuggestedPrice();
+        UI.renderTabContent();
+      },
+
+      selectCategory(catId) {
+        Sound.click();
+        this.selectedCategory = catId;
+        this.recalcSuggestedPrice();
+        UI.renderTabContent();
+      },
+
+      selectTechnique(techId) {
+        Sound.click();
+        const tech = TECHNIQUES_DB.find(t => t.id === techId);
+        if (!tech || tech.minLvl > Game.state.level) {
+          return UI.toast(`Техника откроется на ${tech.minLvl} уровне!`);
+        }
+        this.selectedTechnique = techId;
+        this.recalcSuggestedPrice();
+        UI.renderTabContent();
+      },
+
+      calculatePreview() {
+        const ings = this.selectedIngredients.map(id => INGREDIENTS_DB.find(i => i.id === id)).filter(Boolean);
+        const tech = TECHNIQUES_DB.find(t => t.id === this.selectedTechnique) || TECHNIQUES_DB[0];
+        const cat = DISH_CATEGORIES.find(c => c.id === this.selectedCategory) || DISH_CATEGORIES[2];
+
+        const rawCost = ings.reduce((acc, i) => acc + i.cost, 0) * tech.multCost;
+        const levelDiscount = Game.state.level >= 3 ? 0.90 : 1.0;
+        const cost = Math.round(rawCost * levelDiscount);
+
+        const quality = Math.min(100, Math.round(45 + ings.reduce((acc, i) => acc + i.quality, 0) * 0.72 + tech.quality * 0.7));
+        const foodCostPct = Math.round((cost / Math.max(100, this.customPrice)) * 100);
+
+        const autoName = `${ings[0]?.name || 'Авторское блюдо'} (${tech.name.split(' ')[0]})` +
+          (ings[1] ? ` с акцентом: ${ings[1].name.toLowerCase()}` : '');
+
+        return { cost, quality, foodCostPct, autoName, cat, tech, ings };
+      },
+
+      recalcSuggestedPrice() {
+        const preview = this.calculatePreview();
+        this.customPrice = Math.round((preview.cost * 3.4) / 10) * 10;
+      },
+
+      createDish() {
+        const s = Game.state;
+        const devCost = 12000;
+        if (s.money < devCost) {
+          return UI.toast(`Нужно ${Game.formatMoney(devCost)} на проработку ТТК!`);
+        }
+
+        const p = this.calculatePreview();
+        const finalName = (this.customName && this.customName.trim().length > 2)
+          ? this.customName.trim()
+          : p.autoName;
+
+        s.money -= devCost;
+        s.todayStats.expenses += devCost;
+
+        // БЕЗЛИМИТНОЕ ДОБАВЛЕНИЕ В МЕНЮ
+        const newDish = {
+          id: 'dish_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+          name: finalName,
+          category: this.selectedCategory,
+          ingredients: [...this.selectedIngredients],
+          technique: this.selectedTechnique,
+          cost: p.cost,
+          price: Math.max(250, Number(this.customPrice) || p.cost * 3),
+          quality: p.quality,
+          popularity: Math.min(98, 65 + Math.round(p.quality * 0.3)),
+          active: true,
+          soldCount: 0
+        };
+
+        s.menu.unshift(newDish);
+        this.customName = '';
+
+        Sound.success();
+        Game.addXP(35, `R&D: «${newDish.name}»`);
+        UI.addLog(`🧪 В меню добавлено авторское блюдо #${s.menu.length}: «${newDish.name}» (фудкост ${p.foodCostPct}%).`);
+        UI.toast(`Блюдо добавлено в меню! Всего позиций: ${s.menu.length}`);
+        UI.updateHUD();
+        UI.switchTab('menu');
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 8. МИНИ-ИГРА НА РАЗДАЧЕ (EXPO PASS)
+     * =========================================================================
+     */
+    const MiniGame = {
+      cursorPos: 0,
+      dir: 1,
+      animId: null,
+      selectedGarnish: 0,
+
+      selectGarnish(idx) {
+        Sound.click();
+        this.selectedGarnish = idx;
+        document.querySelectorAll('.expo-garnish-btn').forEach((btn, i) => {
+          if (i === idx) {
+            btn.className = 'expo-garnish-btn bg-amber-600/30 border border-amber-400 text-amber-200 py-2 px-2 rounded-xl text-[11px] font-bold';
+          } else {
+            btn.className = 'expo-garnish-btn bg-[#181311] border border-white/10 text-[#C9BBAE] py-2 px-2 rounded-xl text-[11px] font-bold';
+          }
+        });
+      },
+
+      openExpoChallenge() {
+        Sound.bell();
+        const vip = Game.state.pendingVipOrder;
+        document.getElementById('expoDishName').textContent = vip ? vip.dish.name : 'Фирменная подача Encael';
+        this.cursorPos = 0;
+        this.dir = 1;
+        this.selectGarnish(0);
+        document.getElementById('expoModal').classList.remove('hidden');
+
+        const step = () => {
+          this.cursorPos += this.dir * 1.9;
+          if (this.cursorPos >= 96) { this.cursorPos = 96; this.dir = -1; }
+          if (this.cursorPos <= 0) { this.cursorPos = 0; this.dir = 1; }
+          const el = document.getElementById('expoCursor');
+          if (el) el.style.left = this.cursorPos + '%';
+          this.animId = requestAnimationFrame(step);
+        };
+        cancelAnimationFrame(this.animId);
+        this.animId = requestAnimationFrame(step);
+      },
+
+      hitServe() {
+        cancelAnimationFrame(this.animId);
+        document.getElementById('expoModal').classList.add('hidden');
+
+        const inZone = this.cursorPos >= 38 && this.cursorPos <= 64;
+        const proj = Game.getActiveProject();
+
+        if (inZone) {
+          const bonus = 4500 + this.selectedGarnish * 800;
+          Game.state.money += bonus;
+          Game.state.todayStats.tips += bonus;
+          proj.rating = Math.min(5.0, proj.rating + 0.05);
+          Game.addXP(40, 'идеальная подача на Expo');
+          Sound.success();
+          UI.addLog(`🌟 Идеальная подача на Expo! +${Game.formatMoney(bonus)} чаевых и +0.05★ рейтинга.`);
+          UI.toast('ИДЕАЛЬНО! +0.05★ и VIP-чаевые!');
+        } else {
+          Sound.alert();
+          UI.addLog('⚠️ Подача на Expo вышла чуть раньше/позже пика температуры.');
+          UI.toast('Неплохо, но можно точнее попасть в золотую зону!');
+        }
+
+        Game.state.pendingVipOrder = null;
+        document.getElementById('activeOrderBadge').classList.add('hidden');
+        UI.updateHUD();
+      },
+
+      closeExpo() {
+        cancelAnimationFrame(this.animId);
+        document.getElementById('expoModal').classList.add('hidden');
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 9. УПРАВЛЕНИЕ ИНТЕРФЕЙСОМ (UI)
+     * =========================================================================
+     */
+    const UI = {
+      currentTab: 'menu',
+
+      updateHUD() {
+        const s = Game.state;
+        if (!s) return;
+        const proj = Game.getActiveProject();
+        const lvlInfo = Game.getLevelInfo();
+
+        document.getElementById('hudLevelBadge').textContent = `УР.${s.level}`;
+        document.getElementById('hudRankTitle').textContent = lvlInfo.title;
+        const xpPct = Math.min(100, Math.round((s.xp / lvlInfo.xpNeeded) * 100));
+        document.getElementById('hudXpBar').style.width = `${xpPct}%`;
+        document.getElementById('hudXpText').textContent = `${s.xp}/${lvlInfo.xpNeeded} XP`;
+
+        document.getElementById('hudMoney').textContent = Game.formatMoney(s.money);
+        document.getElementById('hudRating').textContent = proj.rating.toFixed(2);
+        document.getElementById('hudStars').textContent = proj.stars > 0 ? '🌟'.repeat(proj.stars) : '';
+
+        const en = Math.round(s.energy);
+        document.getElementById('hudEnergyText').textContent = `${en}%`;
+        document.getElementById('hudEnergyBar').style.width = `${en}%`;
+
+        const hrs = Math.floor(s.minuteOfDay / 60);
+        const mins = String(s.minuteOfDay % 60).padStart(2, '0');
+        document.getElementById('hudDay').textContent = `День ${s.day} • ${hrs}:${mins}`;
+        document.getElementById('hudShiftStatus').textContent = hrs < 17 ? 'Дневной сервис' : 'Вечерняя посадка';
+
+        document.getElementById('canvasProjectTitle').textContent = `${proj.name} — ${proj.concept}`;
+        document.getElementById('projectConceptBadge').textContent = proj.concept;
+        document.getElementById('statMenuCount').textContent = s.menu.filter(d => d.active).length;
+        document.getElementById('statHygiene').textContent = `${Math.round(s.hygiene)}%`;
+        document.getElementById('statGuestsCount').textContent = `${SimCanvas.guests.length}/${proj.seats}`;
+        document.getElementById('statTodayRevenue').textContent = Game.formatMoney(s.todayStats.revenue);
+
+        // Сезонный тренд
+        const trendCat = DISH_CATEGORIES.find(c => c.id === s.seasonTrend.category);
+        const trendIng = INGREDIENTS_DB.find(i => i.id === s.seasonTrend.ingredientId);
+        document.getElementById('seasonTrendText').textContent =
+          `Хит: «${trendCat?.name || 'Горячее'}» или продукт «${trendIng?.name || 'Трюфель'}»`;
+        document.getElementById('seasonDaysLeft').textContent = `${s.seasonTrend.daysLeft} дн.`;
+      },
+
+      refreshProjectSelector() {
+        const sel = document.getElementById('projectSelector');
+        sel.innerHTML = Object.values(Game.state.projects).map(p =>
+          `<option value="${p.id}" ${p.id === Game.state.activeProjectId ? 'selected' : ''} ${!p.unlocked ? 'disabled' : ''}>
+            ${p.icon} ${p.name} ${p.unlocked ? `(★${p.rating.toFixed(1)})` : `(🔒 Ур.${p.requiredLevel})`}
+          </option>`
+        ).join('');
+      },
+
+      switchTab(tabId) {
+        Sound.click();
+        this.currentTab = tabId;
+        document.querySelectorAll('.nav-tab, .m-nav-btn').forEach(btn => {
+          btn.classList.remove('bg-amber-600', 'text-white');
+          btn.classList.add('text-[#B8A99A]');
+        });
+        [document.getElementById(`tab-${tabId}`), document.getElementById(`mnav-${tabId}`)].forEach(el => {
+          if (el) {
+            el.classList.add('bg-amber-600', 'text-white');
+            el.classList.remove('text-[#B8A99A]');
+          }
+        });
+        if (tabId === 'reviews') document.getElementById('reviewAlertDot').classList.add('hidden');
+        this.renderTabContent();
+      },
+
+      renderTabContent() {
+        const container = document.getElementById('tabContent');
+        if (!container || !Game.state) return;
+        if (this.currentTab === 'menu') container.innerHTML = this.buildMenuTab();
+        else if (this.currentTab === 'rnd') container.innerHTML = this.buildRndTab();
+        else if (this.currentTab === 'staff') container.innerHTML = this.buildStaffTab();
+        else if (this.currentTab === 'contracts') container.innerHTML = this.buildContractsTab();
+        else if (this.currentTab === 'reviews') container.innerHTML = this.buildReviewsTab();
+        else if (this.currentTab === 'empire') container.innerHTML = this.buildEmpireTab();
+      },
+
+      // --- 1. БЕЗЛИМИТНОЕ МЕНЮ С ФИЛЬТРАМИ И РЕДАКТИРОВАНИЕМ ЦЕН ---
+      buildMenuTab() {
+        const s = Game.state;
+        const filter = s.menuFilter || 'all';
+        const filtered = filter === 'all' ? s.menu : s.menu.filter(d => d.category === filter);
+
+        return `
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h4 class="font-serif-brand text-xl font-bold text-cream">📖 Авторское меню (${s.menu.length} поз.)</h4>
+              <p class="text-[11px] text-[#9E8F82]">Безлимитное меню: меняйте цены, вводите сезонные хиты</p>
+            </div>
+            <button onclick="UI.switchTab('rnd')" class="btn-copper px-3 py-2 rounded-xl text-xs font-bold shrink-0">
+              + Новое блюдо
+            </button>
+          </div>
+
+          <!-- Фильтр категорий -->
+          <div class="flex gap-1.5 overflow-x-auto pb-1">
+            <button onclick="Game.state.menuFilter='all'; UI.renderTabContent()" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold shrink-0 ${filter === 'all' ? 'bg-amber-600 text-white' : 'bg-[#181311] text-[#B8A99A]'}">
+              Все (${s.menu.length})
+            </button>
+            ${DISH_CATEGORIES.map(c => {
+              const cnt = s.menu.filter(d => d.category === c.id).length;
+              return `
+                <button onclick="Game.state.menuFilter='${c.id}'; UI.renderTabContent()" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold shrink-0 ${filter === c.id ? 'bg-amber-600 text-white' : 'bg-[#181311] text-[#B8A99A]'}">
+                  ${c.icon} ${c.name.split(' ')[0]} (${cnt})
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Список блюд -->
+          <div class="space-y-2.5">
+            ${filtered.length === 0 ? `<div class="text-xs text-[#9E8F82] bg-[#181311] p-4 rounded-xl text-center">В этой категории пока нет блюд. Создайте шедевр в R&D!</div>` : ''}
+            ${filtered.map(dish => {
+              const fc = Math.round((dish.cost / dish.price) * 100);
+              const isTrend = dish.category === s.seasonTrend.category || dish.ingredients.includes(s.seasonTrend.ingredientId);
+              const catObj = DISH_CATEGORIES.find(c => c.id === dish.category);
+
+              return `
+                <div class="bg-[#1A1512] p-3 rounded-xl border ${dish.active ? 'border-white/10' : 'border-white/5 opacity-60'}">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-xs">${catObj?.icon || '🍽️'}</span>
+                        <span class="font-bold text-sm text-cream">${dish.name}</span>
+                        ${isTrend ? '<span class="text-[9px] bg-amber-500/20 text-amber-300 border border-amber-500/40 px-1.5 py-0.5 rounded font-bold">🔥 ТРЕНД +35%</span>' : ''}
+                      </div>
+                      <div class="text-[11px] text-[#9E8F82] mt-0.5">
+                        Качество: <strong class="text-amber-400">${dish.quality}/100</strong> •
+                        Фудкост: <strong class="${fc <= 32 ? 'text-emerald-400' : 'text-rose-400'}">${fc}%</strong> •
+                        Продано: <strong class="text-cream">${dish.soldCount || 0}</strong>
+                      </div>
+                    </div>
+                    <button onclick="UI.toggleDishActive('${dish.id}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold ${dish.active ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/10 text-[#9E8F82]'}">
+                      ${dish.active ? 'В меню' : 'Стоп-лист'}
+                    </button>
+                  </div>
+
+                  <!-- Управление ценой в реальном времени -->
+                  <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-white/10 text-xs">
+                    <span class="text-[#9E8F82]">Себест.: ${Game.formatMoney(dish.cost)}</span>
+                    <div class="flex items-center gap-1.5">
+                      <button onclick="UI.adjustDishPrice('${dish.id}', -100)" class="btn-dark px-2 py-1 rounded text-xs font-bold">-100</button>
+                      <span class="font-extrabold text-emerald-400 min-w-[74px] text-center">${Game.formatMoney(dish.price)}</span>
+                      <button onclick="UI.adjustDishPrice('${dish.id}', 100)" class="btn-dark px-2 py-1 rounded text-xs font-bold">+100</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      },
+
+      toggleDishActive(dishId) {
+        Sound.click();
+        const dish = Game.state.menu.find(d => d.id === dishId);
+        if (!dish) return;
+        const activeCount = Game.state.menu.filter(d => d.active).length;
+        if (dish.active && activeCount <= 1) {
+          return this.toast('В меню должно оставаться хотя бы 1 активное блюдо!');
+        }
+        dish.active = !dish.active;
+        this.updateHUD();
+        this.renderTabContent();
+      },
+
+      adjustDishPrice(dishId, delta) {
+        Sound.click();
+        const dish = Game.state.menu.find(d => d.id === dishId);
+        if (!dish) return;
+        dish.price = Math.max(dish.cost + 100, dish.price + delta);
+        this.renderTabContent();
+      },
+
+      // --- 2. R&D КОНСТРУКТОР АВТОРСКИХ БЛЮД ---
+      buildRndTab() {
+        const s = Game.state;
+        const p = RnD.calculatePreview();
+
+        return `
+          <div>
+            <h4 class="font-serif-brand text-xl font-bold text-cream">🧪 R&D Лаборатория Encael</h4>
+            <p class="text-[11px] text-[#9E8F82]">Создавайте неограниченное количество авторских блюд. Новые продукты открываются с уровнем!</p>
+          </div>
+
+          <!-- Категория блюда -->
+          <div>
+            <div class="text-[10px] font-bold uppercase text-amber-400 mb-1.5">1. Категория блюда</div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+              ${DISH_CATEGORIES.map(c => `
+                <button onclick="RnD.selectCategory('${c.id}')" class="p-2 rounded-xl border text-left text-[11px] font-bold flex items-center gap-1.5 ${RnD.selectedCategory === c.id ? 'bg-amber-600/25 border-amber-400 text-cream' : 'bg-[#181311] border-white/10 text-[#B8A99A]'}">
+                  <span>${c.icon}</span><span class="truncate">${c.name}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Выбор ингредиентов (до 4) -->
+          <div>
+            <div class="flex justify-between text-[10px] font-bold uppercase text-amber-400 mb-1.5">
+              <span>2. Ингредиенты (выбрано ${RnD.selectedIngredients.length}/4)</span>
+              <span class="text-[#9E8F82]">Ваш Ур. ${s.level}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 max-h-44 overflow-y-auto pr-1">
+              ${INGREDIENTS_DB.map(ing => {
+                const locked = ing.minLvl > s.level;
+                const selected = RnD.selectedIngredients.includes(ing.id);
+                return `
+                  <button onclick="RnD.toggleIngredient('${ing.id}')" class="p-2 rounded-xl border text-left text-[11px] flex items-center justify-between ${locked ? 'bg-[#14100E] border-white/5 opacity-55' : (selected ? 'bg-amber-600/25 border-amber-400 text-cream' : 'bg-[#181311] border-white/10 text-[#B8A99A]')}">
+                    <span class="truncate">${ing.icon} ${ing.name}</span>
+                    <span class="text-[10px] font-bold shrink-0 ml-1">${locked ? `🔒Ур.${ing.minLvl}` : `${ing.cost}₽`}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Кулинарная техника -->
+          <div>
+            <div class="text-[10px] font-bold uppercase text-amber-400 mb-1.5">3. Кулинарная техника</div>
+            <div class="grid grid-cols-2 gap-1.5">
+              ${TECHNIQUES_DB.map(t => {
+                const locked = t.minLvl > s.level;
+                const selected = RnD.selectedTechnique === t.id;
+                return `
+                  <button onclick="RnD.selectTechnique('${t.id}')" class="p-2 rounded-xl border text-left text-[11px] flex items-center justify-between ${locked ? 'bg-[#14100E] border-white/5 opacity-55' : (selected ? 'bg-amber-600/25 border-amber-400 text-cream' : 'bg-[#181311] border-white/10 text-[#B8A99A]')}">
+                    <span class="truncate">${t.icon} ${t.name}</span>
+                    ${locked ? `<span class="text-[10px]">🔒Ур.${t.minLvl}</span>` : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Название и цена -->
+          <div class="bg-[#181311] p-3 rounded-xl border border-amber-500/30 space-y-2.5">
+            <div>
+              <label class="text-[10px] uppercase font-bold text-[#9E8F82]">Название в меню (оставьте пустым для автогенерации)</label>
+              <input type="text" value="${RnD.customName}" oninput="RnD.customName = this.value" placeholder="${p.autoName}" class="w-full mt-1 bg-[#120E0C] border border-white/15 rounded-lg px-2.5 py-2 text-xs text-cream" />
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center bg-[#120E0C] p-2 rounded-lg text-xs">
+              <div>
+                <div class="text-[10px] text-[#9E8F82]">Себестоимость</div>
+                <div class="font-bold text-cream">${Game.formatMoney(p.cost)}</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-[#9E8F82]">Фудкост</div>
+                <div class="font-bold ${p.foodCostPct <= 32 ? 'text-emerald-400' : 'text-amber-400'}">${p.foodCostPct}%</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-[#9E8F82]">Рейтинг блюда</div>
+                <div class="font-bold text-amber-300">${p.quality}/100</div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[#B8A99A]">Цена в меню:</span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="RnD.customPrice = Math.max(300, RnD.customPrice - 100); UI.renderTabContent()" class="btn-dark px-2.5 py-1 rounded font-bold">-100</button>
+                <span class="font-extrabold text-emerald-400 min-w-[78px] text-center">${Game.formatMoney(RnD.customPrice)}</span>
+                <button onclick="RnD.customPrice += 100; UI.renderTabContent()" class="btn-dark px-2.5 py-1 rounded font-bold">+100</button>
+              </div>
+            </div>
+
+            <button onclick="RnD.createDish()" class="btn-copper touch-btn w-full py-3 rounded-xl font-bold text-xs">
+              ✨ Проработать ТТК и добавить в меню (12 000 ₽)
+            </button>
+          </div>
+        `;
+      },
+
+      // --- 3. КОМАНДА И НАЙМ ---
+      buildStaffTab() {
+        const s = Game.state;
+        return `
+          <div>
+            <h4 class="font-serif-brand text-xl font-bold text-cream">👨‍🍳 Команда и HR (${s.staff.length} чел.)</h4>
+            <p class="text-[11px] text-[#9E8F82]">Обучайте поваров, выдавайте премии и нанимайте сильных специалистов</p>
+          </div>
+
+          <div class="space-y-2.5">
+            ${s.staff.map(st => `
+              <div class="bg-[#1A1512] p-3 rounded-xl border border-white/10">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="text-2xl">${st.avatar}</span>
+                    <div>
+                      <div class="font-bold text-sm text-cream">${st.name}</div>
+                      <div class="text-[11px] text-amber-400">${st.role} • Мастерство ${st.skill}/100</div>
+                    </div>
+                  </div>
+                  <div class="text-right text-[11px]">
+                    <div class="text-[#9E8F82]">Ставка/день</div>
+                    <div class="font-bold text-cream">${Game.formatMoney(st.salary)}</div>
+                  </div>
+                </div>
+                <div class="text-[11px] text-[#B8A99A] mt-1.5">${st.trait}</div>
+                <div class="grid grid-cols-2 gap-2 mt-2 text-[10px]">
+                  <div class="bg-[#120E0C] px-2 py-1 rounded">Мораль: <strong class="text-emerald-400">${Math.round(st.morale)}%</strong></div>
+                  <div class="bg-[#120E0C] px-2 py-1 rounded">Усталость: <strong class="${st.fatigue > 70 ? 'text-rose-400' : 'text-amber-300'}">${Math.round(st.fatigue)}%</strong></div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 mt-2">
+                  <button onclick="UI.trainStaff('${st.id}')" class="btn-dark py-1.5 px-2 rounded-lg text-[11px] font-bold">
+                    📚 Мастер-класс (15 000 ₽)
+                  </button>
+                  <button onclick="UI.bonusStaff('${st.id}')" class="btn-dark py-1.5 px-2 rounded-lg text-[11px] font-bold">
+                    💸 Премия (5 000 ₽)
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          ${s.candidates.length > 0 ? `
+            <div class="pt-2 border-t border-white/10">
+              <div class="text-xs font-bold uppercase text-amber-400 mb-2">🔍 Кандидаты на рынке труда</div>
+              <div class="space-y-2">
+                ${s.candidates.map(c => `
+                  <div class="bg-[#181311] p-2.5 rounded-xl border border-white/10 flex items-center justify-between gap-2">
+                    <div>
+                      <div class="font-bold text-xs text-cream">${c.avatar} ${c.name} — <span class="text-amber-300">${c.role}</span></div>
+                      <div class="text-[10px] text-[#9E8F82]">${c.trait} • ${Game.formatMoney(c.salary)}/день</div>
+                    </div>
+                    <button onclick="UI.hireCandidate('${c.id}')" class="btn-copper px-3 py-1.5 rounded-lg text-[11px] font-bold shrink-0">
+                      Нанять
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        `;
+      },
+
+      trainStaff(id) {
+        const s = Game.state;
+        if (s.money < 15000) return this.toast('Нужно 15 000 ₽ на обучение!');
+        const st = s.staff.find(x => x.id === id);
+        if (!st) return;
+        s.money -= 15000;
+        st.skill = Math.min(100, st.skill + 7);
+        st.speed = Number((st.speed + 0.08).toFixed(2));
+        Game.addXP(25, `обучение: ${st.name}`);
+        Sound.success();
+        this.updateHUD();
+        this.renderTabContent();
+      },
+
+      bonusStaff(id) {
+        const s = Game.state;
+        if (s.money < 5000) return this.toast('Нужно 5 000 ₽!');
+        const st = s.staff.find(x => x.id === id);
+        if (!st) return;
+        s.money -= 5000;
+        st.morale = Math.min(100, st.morale + 25);
+        st.fatigue = Math.max(0, st.fatigue - 20);
+        Sound.coin();
+        this.updateHUD();
+        this.renderTabContent();
+      },
+
+      hireCandidate(id) {
+        const s = Game.state;
+        const idx = s.candidates.findIndex(c => c.id === id);
+        if (idx === -1) return;
+        const cand = s.candidates[idx];
+        s.candidates.splice(idx, 1);
+        s.staff.push({ ...cand, morale: 90, fatigue: 0 });
+        Game.addXP(30, `найм: ${cand.name}`);
+        Sound.success();
+        UI.addLog(`🤝 К команде присоединился ${cand.name} (${cand.role})!`);
+        this.renderTabContent();
+      },
+
+      // --- 4. B2B-КОНТРАКТЫ, КЕЙТЕРИНГ И КУЛИНАРНЫЕ ДУЭЛИ ---
+      buildContractsTab() {
+        const s = Game.state;
+        const proj = Game.getActiveProject();
+        return `
+          <div>
+            <h4 class="font-serif-brand text-xl font-bold text-cream">🤝 B2B-проекты, Фестивали и Дуэли</h4>
+            <p class="text-[11px] text-[#9E8F82]">Масштабные заказы для роста капитала и опыта Бренд-шефа</p>
+          </div>
+
+          <div class="space-y-2.5">
+            ${CONTRACTS_POOL.map(ct => {
+              const done = s.completedContracts.includes(ct.id);
+              const okLvl = s.level >= ct.reqLevel;
+              const okMenu = s.menu.length >= ct.reqMenuCount;
+              const okRating = proj.rating >= ct.reqRating;
+              const ready = !done && okLvl && okMenu && okRating;
+
+              return `
+                <div class="bg-[#1A1512] p-3 rounded-xl border ${done ? 'border-emerald-500/35 opacity-75' : 'border-white/10'}">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-[10px] uppercase tracking-wider font-bold text-amber-400">${ct.icon} ${ct.type}</span>
+                    <span class="text-xs font-extrabold text-emerald-400">+${Game.formatMoney(ct.rewardMoney)} • +${ct.rewardXp} XP</span>
+                  </div>
+                  <div class="font-bold text-sm text-cream mb-1">${ct.title}</div>
+                  <p class="text-[11px] text-[#B8A99A] mb-2">${ct.desc}</p>
+
+                  <div class="flex flex-wrap gap-1.5 text-[10px] mb-2.5">
+                    <span class="px-2 py-0.5 rounded ${okLvl ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300'}">Ур. ${ct.reqLevel}+</span>
+                    <span class="px-2 py-0.5 rounded ${okMenu ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300'}">Блюд в меню: ${s.menu.length}/${ct.reqMenuCount}</span>
+                    <span class="px-2 py-0.5 rounded ${okRating ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300'}">Рейтинг ${ct.reqRating}★</span>
+                  </div>
+
+                  ${done
+                    ? `<div class="text-xs font-bold text-emerald-400">✓ Контракт успешно выполнен</div>`
+                    : `<button onclick="UI.executeContract('${ct.id}')" ${ready ? '' : 'disabled'} class="btn-copper w-full py-2 rounded-xl text-xs font-bold">
+                        ${ready ? '🚀 Выполнить проект' : 'Выполните условия выше'}
+                      </button>`
+                  }
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      },
+
+      executeContract(id) {
+        const s = Game.state;
+        const ct = CONTRACTS_POOL.find(c => c.id === id);
+        if (!ct || s.completedContracts.includes(id)) return;
+        s.completedContracts.push(id);
+        s.money += ct.rewardMoney;
+        Game.addXP(ct.rewardXp, ct.title);
+        Sound.success();
+        UI.addLog(`🏆 Выполнен контракт «${ct.title}»: +${Game.formatMoney(ct.rewardMoney)}!`);
+        this.toast(`Контракт выполнен! +${Game.formatMoney(ct.rewardMoney)}`);
+        this.updateHUD();
+        this.renderTabContent();
+      },
+
+      // --- 5. ОТЗЫВЫ И РЕЦЕНЗИИ КРИТИКОВ ---
+      buildReviewsTab() {
+        const s = Game.state;
+        return `
+          <div>
+            <h4 class="font-serif-brand text-xl font-bold text-cream">⭐ Отзывы гостей и пресса</h4>
+            <p class="text-[11px] text-[#9E8F82]">Репутация бренда ENCAEL в гастрономическом сообществе</p>
+          </div>
+          <div class="space-y-2.5">
+            ${s.reviews.map(r => `
+              <div class="bg-[#1A1512] p-3 rounded-xl border ${r.isCritic ? 'border-amber-400/50 bg-amber-950/20' : 'border-white/10'}">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-bold text-xs ${r.isCritic ? 'text-amber-300' : 'text-cream'}">
+                    ${r.isCritic ? '📰 ' : '💬 '}${r.author}
+                  </span>
+                  <span class="text-xs font-extrabold text-amber-400">★ ${Number(r.rating).toFixed(1)}</span>
+                </div>
+                <p class="text-xs text-[#D4C5B6] leading-relaxed">${r.text}</p>
+                <div class="text-[10px] text-[#9E8F82] mt-1">День ${r.day}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      },
+
+      // --- 6. РЕСТОРАННАЯ СЕТЬ ИЗ 5 ПРОЕКТОВ И УРОВНИ ---
+      buildEmpireTab() {
+        const s = Game.state;
+        const lvlInfo = Game.getLevelInfo();
+        return `
+          <div class="bg-[#181311] p-3 rounded-xl border border-amber-500/35">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-400">🎖️ Уровень ${s.level}: ${lvlInfo.title}</span>
+              <span class="text-xs font-bold text-cream">${s.xp} / ${lvlInfo.xpNeeded} XP</span>
+            </div>
+            <div class="text-[11px] text-[#C9BBAE] mt-1">${lvlInfo.perk}</div>
+          </div>
+
+          <div>
+            <h4 class="font-serif-brand text-xl font-bold text-cream">🏛️ Ресторанная сеть Encael (5 проектов)</h4>
+            <p class="text-[11px] text-[#9E8F82]">Открывайте новые концепции по мере роста уровня и модернизируйте цеха</p>
+          </div>
+
+          <div class="space-y-3">
+            ${Object.values(s.projects).map(p => `
+              <div class="bg-[#1A1512] p-3.5 rounded-xl border ${p.unlocked ? 'border-emerald-500/35' : 'border-white/10'}">
+                <div class="flex items-center justify-between mb-1">
+                  <div class="flex items-center gap-2">
+                    <span class="text-2xl">${p.icon}</span>
+                    <div>
+                      <div class="font-bold text-sm text-cream">${p.name}</div>
+                      <div class="text-[11px] text-amber-400">${p.concept}</div>
+                    </div>
+                  </div>
+                  <span class="text-xs font-extrabold ${p.unlocked ? 'text-emerald-400' : 'text-[#9E8F82]'}">
+                    ${p.unlocked ? `★ ${p.rating.toFixed(2)}` : `🔒 Ур. ${p.requiredLevel}`}
+                  </span>
+                </div>
+                <p class="text-[11px] text-[#B8A99A] mb-2.5">${p.description}</p>
+
+                ${p.unlocked ? `
+                  <div class="flex items-center justify-between text-[11px] pb-2 border-b border-white/10">
+                    <span class="text-[#9E8F82]">Мест: ${p.seats} • Кухня Ур.${p.kitchenLevel} • Зал Ур.${p.hallLevel}</span>
+                    <button onclick="Game.switchProject('${p.id}')" class="btn-dark px-2.5 py-1 rounded-lg font-bold">
+                      ${p.id === s.activeProjectId ? '✓ Вы здесь' : 'Перейти'}
+                    </button>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2 mt-2">
+                    <button onclick="Game.upgradeProject('${p.id}', 'kitchen')" class="btn-dark py-1.5 px-2 rounded-lg text-[10px] font-bold">
+                      🔥 Апгрейд кухни (${Game.formatMoney(p.kitchenLevel * 95000)})
+                    </button>
+                    <button onclick="Game.upgradeProject('${p.id}', 'hall')" class="btn-dark py-1.5 px-2 rounded-lg text-[10px] font-bold">
+                      🪑 Расширить зал (${Game.formatMoney(p.hallLevel * 95000)})
+                    </button>
+                  </div>
+                ` : `
+                  <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+                    <span class="text-[11px] text-[#9E8F82]">Требуется: <strong class="${s.level >= p.requiredLevel ? 'text-emerald-400' : 'text-rose-400'}">Уровень ${p.requiredLevel}</strong></span>
+                    <button onclick="Game.unlockProject('${p.id}')" class="btn-copper px-3 py-1.5 rounded-lg text-xs font-bold">
+                      Открыть за ${Game.formatMoney(p.unlockCost)}
+                    </button>
+                  </div>
+                `}
+              </div>
+            `).join('')}
+          </div>
+        `;
+      },
+
+      handleUrgentAction() {
+        const ev = Game.state.activeEvent;
+        if (!ev) return;
+        Sound.click();
+
+        if (ev.type === 'critic') {
+          MiniGame.openExpoChallenge();
+        } else if (ev.type === 'blogger') {
+          Game.chefAction('guests');
+        } else if (ev.type === 'haccp_check') {
+          if (Game.state.hygiene >= 80) {
+            Game.addXP(50, 'успешная проверка ХАССП');
+            Game.getActiveProject().rating = Math.min(5.0, Game.getActiveProject().rating + 0.04);
+            this.toast('📋 Проверка ХАССП пройдена на отлично! +0.04★');
+            this.addLog('📋 Инспекция ХАССП подтвердила образцовый порядок на кухне Encael.');
+          } else {
+            Game.state.money -= 15000;
+            this.toast('Штраф 15 000 ₽ за чистоту. Чаще проводите Аудит ХАССП!');
+          }
+          Game.clearUrgentEvent();
+          this.updateHUD();
+        } else if (ev.type === 'equip') {
+          if (Game.state.money >= 8000) {
+            Game.state.money -= 8000;
+            Game.addXP(30, 'быстрый ремонт оборудования');
+            this.toast('⚡ Техник восстановил пароконвектомат (-8 000 ₽)');
+            this.addLog('⚡ Пароконвектомат отремонтирован без остановки сервиса.');
+          }
+          Game.clearUrgentEvent();
+          this.updateHUD();
+        }
+      },
+
+      addLog(text) {
+        const log = document.getElementById('kitchenLog');
+        if (!log) return;
+        const item = document.createElement('div');
+        item.className = 'text-[#D4C5B6] border-b border-white/5 pb-1';
+        item.textContent = text;
+        log.prepend(item);
+        while (log.children.length > 35) {
+          log.removeChild(log.lastChild);
+        }
+      },
+
+      toast(msg) {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        el.className = 'bg-[#251E1A] border border-amber-500/50 text-cream text-xs font-bold px-4 py-2.5 rounded-xl shadow-2xl';
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => el.remove(), 3200);
+      },
+
+      openShareModal() {
+        Sound.click();
+        document.getElementById('shareModal').classList.remove('hidden');
+      },
+
+      closeShareModal() {
+        Sound.click();
+        document.getElementById('shareModal').classList.add('hidden');
+      },
+
+      downloadGameHTML() {
+        Sound.click();
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'encael_brand_chef_empire.html';
+        a.click();
+        URL.revokeObjectURL(url);
+        this.toast('Файл игры скачан!');
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 10. МОБИЛЬНЫЙ МОСТ И PWA
+     * =========================================================================
+     */
+    const MobileBridge = {
+      setupPWA() {
+        try {
+          const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#18120F"/><circle cx="256" cy="230" r="120" fill="#2A1F19" stroke="#F59E0B" stroke-width="10"/><text x="256" y="255" text-anchor="middle" font-size="120" fill="#F59E0B" font-family="serif" font-weight="bold">E</text><text x="256" y="425" text-anchor="middle" font-size="54" fill="#FDF8F0" font-family="sans-serif" font-weight="800" letter-spacing="6">ENCAEL</text></svg>`;
+          const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+          let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
+          if (!appleIcon) {
+            appleIcon = document.createElement('link');
+            appleIcon.rel = 'apple-touch-icon';
+            document.head.appendChild(appleIcon);
+          }
+          appleIcon.href = iconDataUrl;
+
+          const manifest = {
+            name: 'ENCAEL: Империя Бренд-шефа',
+            short_name: 'ENCAEL Chef',
+            start_url: '.',
+            display: 'standalone',
+            background_color: '#14100E',
+            theme_color: '#14100E',
+            icons: [{ src: iconDataUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
+          };
+          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          let manifestLink = document.querySelector('link[rel="manifest"]');
+          if (!manifestLink) {
+            manifestLink = document.createElement('link');
+            manifestLink.rel = 'manifest';
+            document.head.appendChild(manifestLink);
+          }
+          manifestLink.href = URL.createObjectURL(blob);
+        } catch (e) {}
+      }
+    };
+
+    window.onload = () => {
+      Game.init();
+    };
+  </script>
+
+</body></html>
